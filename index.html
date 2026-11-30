@@ -324,6 +324,15 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
 }
 .painel-titulo{display:none}
 
+/* ADICIONAIS — o que vai junto do produto, não separado */
+.btn-add-adicional{background:none;border:none;color:var(--azul);font-size:11.5px;font-family:'Inter',sans-serif;cursor:pointer;padding:.2rem .15rem;margin-top:.1rem}
+.btn-add-adicional:hover{text-decoration:underline}
+.adicional-row{display:flex;gap:.4rem;align-items:center;margin:.3rem 0 0 1.1rem;padding-left:.6rem;border-left:2px solid var(--azul-bg)}
+.adicional-row input{border:1px solid var(--borda);border-radius:7px;padding:.42rem .55rem;font-size:12.5px;font-family:'Inter',sans-serif;outline:none;background:var(--branco)}
+.adicional-row .ad-nome{flex:2}
+.adicional-row .ad-valor{flex:1;min-width:0}
+.adicional-row .ad-x{background:none;border:1px solid #f0a0a0;border-radius:7px;padding:.35rem .5rem;color:var(--danger);cursor:pointer;font-size:13px;flex-shrink:0}
+
 .login-screen{position:fixed;inset:0;background:var(--verde);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1.5rem}
 .login-box{background:var(--branco);border-radius:20px;padding:2rem 1.75rem;width:100%;max-width:360px;text-align:center}
 .login-logo{font-size:2.5rem;margin-bottom:.5rem}
@@ -372,7 +381,6 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
   <div class="nav-item" onclick="mudarAba('oportunidades',this)">💡 Oportunidades</div>
   <div class="nav-item" onclick="mudarAba('resumo',this)">📊 Resumo</div>
   <div class="nav-item" onclick="mudarAba('pontos',this)">⭐ Pontos</div>
-  <div class="nav-item" onclick="mudarAba('conferir',this)">📋 Conferir <span id="conf-badge" style="font-weight:700"></span></div>
   <div class="nav-item" onclick="mudarAba('cadastros',this)">⚙️</div>
   <div class="nav-item" style="display:none" onclick="mudarAba('importar',this)">📥 Importar</div>
 </div>
@@ -499,18 +507,6 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
 </div>
 
 <!-- PONTOS -->
-<div id="aba-conferir" style="display:none">
-  <div class="resumo-pad">
-    <div class="resumo-card" style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap">
-      <div>
-        <h3 style="margin:0 0 .25rem">📋 Pedidos finalizados na Comanda</h3>
-        <p style="font-size:12.5px;color:var(--cinza);margin:0;line-height:1.5">Confira os dados finais e lance no histórico do cliente. Nada é gravado até você clicar em <strong>Lançar</strong>.</p>
-      </div>
-      <button class="btn-primary" onclick="carregarConferencia()">🔄 Atualizar</button>
-    </div>
-        <div id="conf-lista"></div>
-  </div>
-</div>
 <div id="aba-pontos" style="display:none">
   <div class="resumo-pad">
     <div class="resumo-card">
@@ -525,25 +521,25 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
 <div id="aba-cadastros" style="display:none">
   <div class="resumo-pad">
     <div class="resumo-card"><h3>🌸 Produtos</h3>
-      <div class="cadastro-input-row"><input type="text" id="inp-produto" placeholder="Nome do produto..." onkeydown="if(event.key==='Enter')addCadastro('produto')"><button class="btn-primary" onclick="addCadastro('produto')">+ Add</button></div>
+      <div class="cadastro-input-row"><input type="text" id="inp-produto" autocapitalize="words" placeholder="Nome do produto..." onkeydown="if(event.key==='Enter')addCadastro('produto')"><button class="btn-primary" onclick="addCadastro('produto')">+ Add</button></div>
       <div id="list-produto"></div>
     </div>
     <div class="resumo-card"><h3>🎉 Ocasiões personalizadas</h3>
       <p style="font-size:12px;color:var(--muted);margin-bottom:.6rem">As ocasiões fixas (Natal, Dia das Mães...) sempre aparecem. Adicione aqui datas extras como "Dia do Amigo", "Dia da Mulher Negra", etc.</p>
-      <div class="cadastro-input-row"><input type="text" id="inp-ocasiao" placeholder="Nome da ocasião..." onkeydown="if(event.key==='Enter')addCadastro('ocasiao')"><button class="btn-primary" onclick="addCadastro('ocasiao')">+ Add</button></div>
+      <div class="cadastro-input-row"><input type="text" id="inp-ocasiao" autocapitalize="words" placeholder="Nome da ocasião..." onkeydown="if(event.key==='Enter')addCadastro('ocasiao')"><button class="btn-primary" onclick="addCadastro('ocasiao')">+ Add</button></div>
       <div id="list-ocasiao"></div>
     </div>
     <div class="resumo-card"><h3>📍 Bairros</h3>
-      <div class="cadastro-input-row"><input type="text" id="inp-bairro" placeholder="Nome do bairro..." onkeydown="if(event.key==='Enter')addCadastro('bairro')"><button class="btn-primary" onclick="addCadastro('bairro')">+ Add</button></div>
+      <div class="cadastro-input-row"><input type="text" id="inp-bairro" autocapitalize="words" placeholder="Nome do bairro..." onkeydown="if(event.key==='Enter')addCadastro('bairro')" onblur="this.value=capitalizarNome(this.value)"><button class="btn-primary" onclick="addCadastro('bairro')">+ Add</button></div>
       <div id="list-bairro"></div>
     </div>
     <div class="resumo-card"><h3>⚠️ Tipos de problema</h3>
       <p style="font-size:12px;color:var(--muted);margin-bottom:.6rem">Os tipos comuns já aparecem sozinhos no pedido. Adicione aqui os seus.</p>
-      <div class="cadastro-input-row"><input type="text" id="inp-problema" placeholder="Ex: Chocolate derreteu..." onkeydown="if(event.key==='Enter')addCadastro('problema')"><button class="btn-add" onclick="addCadastro('problema')">+</button></div>
+      <div class="cadastro-input-row"><input type="text" id="inp-problema" autocapitalize="sentences" placeholder="Ex: Chocolate derreteu..." onkeydown="if(event.key==='Enter')addCadastro('problema')"><button class="btn-add" onclick="addCadastro('problema')">+</button></div>
       <div id="list-problema"></div>
     </div>
     <div class="resumo-card"><h3>🛣️ Ruas</h3>
-      <div class="cadastro-input-row"><input type="text" id="inp-rua" placeholder="Nome da rua..." onkeydown="if(event.key==='Enter')addCadastro('rua')"><button class="btn-primary" onclick="addCadastro('rua')">+ Add</button></div>
+      <div class="cadastro-input-row"><input type="text" id="inp-rua" autocapitalize="words" placeholder="Nome da rua..." onkeydown="if(event.key==='Enter')addCadastro('rua')" onblur="this.value=capitalizarNome(this.value)"><button class="btn-primary" onclick="addCadastro('rua')">+ Add</button></div>
       <div id="list-rua"></div>
     </div>
   </div>
@@ -561,7 +557,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
     <div class="modal-body">
       <input type="hidden" id="fc-id">
       <div class="section-title">Dados pessoais</div>
-      <div class="fs"><label>Nome completo *</label><input type="text" id="fc-nome" placeholder="Ex: Maria Silva" onblur="this.value=capitalizarNome(this.value)"></div>
+      <div class="fs"><label>Nome completo *</label><input type="text" id="fc-nome" autocapitalize="words" placeholder="Ex: Maria Silva" onblur="this.value=capitalizarNome(this.value)"></div>
       <div class="frow">
         <div class="fs"><label>CPF</label><input type="text" id="fc-cpf" placeholder="000.000.000-00"></div>
         <div class="fs"><label>Aniversário</label>
@@ -586,11 +582,11 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         <div class="fs"><label>Instagram</label><input type="text" id="fc-instagram" placeholder="@usuario"></div>
       </div>
       <div class="section-title">Endereço</div>
-      <div class="fs"><label>Logradouro</label><input type="text" id="fc-logradouro" list="lista-ruas" autocomplete="off" placeholder="Rua das Flores"></div>
+      <div class="fs"><label>Logradouro</label><input type="text" id="fc-logradouro" autocapitalize="words" list="lista-ruas" autocomplete="off" placeholder="Rua das Flores" onblur="this.value=capitalizarNome(this.value)"></div>
       <div class="frow3">
         <div class="fs"><label>Número</label><input type="text" id="fc-numero" placeholder="123"></div>
-        <div class="fs"><label>Complemento</label><input type="text" id="fc-complemento" placeholder="Apto 2"></div>
-        <div class="fs"><label>Bairro</label><input type="text" id="fc-bairro" list="lista-bairros" autocomplete="off" placeholder="Centro"></div>
+        <div class="fs"><label>Complemento</label><input type="text" id="fc-complemento" autocapitalize="words" placeholder="Apto 2"></div>
+        <div class="fs"><label>Bairro</label><input type="text" id="fc-bairro" autocapitalize="words" list="lista-bairros" autocomplete="off" placeholder="Centro" onblur="this.value=capitalizarNome(this.value)"></div>
       </div>
       <div class="section-title">Outras informações</div>
       <div class="fs"><label>Como conheceu</label>
@@ -610,12 +606,12 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
       </div>
       <div id="campo-indicacao" style="display:none">
         <div class="fs"><label>Indicado por</label>
-          <input type="text" id="fc-indicado-busca" placeholder="Digite o nome do cliente..." oninput="buscarIndicado(this.value)" autocomplete="off">
+          <input type="text" id="fc-indicado-busca" autocapitalize="words" placeholder="Digite o nome do cliente..." oninput="buscarIndicado(this.value)" autocomplete="off">
           <input type="hidden" id="fc-indicado-id">
           <div id="fc-indicado-resultado" style="margin-top:.35rem"></div>
         </div>
       </div>
-      <div class="fs"><label>Observações</label><textarea id="fc-obs" placeholder="Preferências, detalhes importantes..."></textarea></div>
+      <div class="fs"><label>Observações</label><textarea id="fc-obs" autocapitalize="sentences" placeholder="Preferências, detalhes importantes..."></textarea></div>
       <div class="form-actions">
         <button class="btn-cancel" onclick="fechar('modal-cliente')">Cancelar</button>
         <button class="btn-save" onclick="salvarCliente()">Salvar</button>
@@ -652,6 +648,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
       <input type="hidden" id="fp-ped-id">
       <div class="section-title">Produto e valores</div>
       <div id="fp-itens-container"></div>
+      <datalist id="dl-adicionais"></datalist>
       <div style="display:flex;gap:.5rem;margin-bottom:.75rem">
         <button type="button" onclick="abrirModalCatalogo()" style="flex:2;background:var(--dourado-bg);color:#8a6a30;border:1px solid #e0c9a0;border-radius:8px;padding:.55rem;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">🌸 Buscar no catálogo</button>
         <button type="button" onclick="addItemPedido()" style="flex:1;background:var(--verde-bg);color:var(--verde);border:1px dashed var(--verde-claro);border-radius:8px;padding:.55rem;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">+ Manual</button>
@@ -664,6 +661,12 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
       <div style="display:flex;justify-content:space-between;align-items:center;background:var(--verde-bg);border:1px solid var(--verde-claro);border-radius:8px;padding:.6rem .8rem;margin:-.3rem 0 .75rem">
         <span style="font-size:13px;font-weight:600;color:var(--verde)">Total com entrega</span>
         <span style="font-size:17px;font-weight:700;color:var(--verde)" id="fp-total-geral">R$ 0,00</span>
+      </div>
+      <div class="fs">
+        <label>💳 Forma de pagamento</label>
+        <div id="fp-pagamentos-container"></div>
+        <button type="button" onclick="addPagamento()" style="width:100%;background:var(--azul-bg);color:var(--azul);border:1px dashed #c5d8f0;border-radius:8px;padding:.5rem;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">+ Outra forma</button>
+        <div id="fp-pag-dica" style="font-size:11.5px;color:var(--muted);margin-top:.4rem;line-height:1.5"></div>
       </div>
       <div class="frow">
         <div class="fs"><label>Confirmação</label><input type="date" id="fp-data-conf" onchange="syncDataEntrega()"></div>
@@ -758,11 +761,11 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         <div style="font-size:12px;font-weight:600;color:var(--rosa);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.4px">🎂 Aniversariante</div>
         <div class="fs" style="margin-bottom:.5rem">
           <label>Buscar cliente</label>
-          <input type="text" id="fp-aniv-busca" placeholder="Digite o nome do aniversariante..." oninput="buscarAniversariante(this.value)" autocomplete="off">
+          <input type="text" id="fp-aniv-busca" autocapitalize="words" placeholder="Digite o nome do aniversariante..." oninput="buscarAniversariante(this.value)" autocomplete="off">
           <input type="hidden" id="fp-aniv-id">
           <div id="fp-aniv-resultado" style="margin-top:.35rem"></div>
         </div>
-        <div class="fs" style="margin-bottom:.5rem"><label>Nome (se não for cliente)</label><input type="text" id="fp-aniv-nome" placeholder="Ex: Ana Lima" onblur="this.value=capitalizarNome(this.value)"></div>
+        <div class="fs" style="margin-bottom:.5rem"><label>Nome (se não for cliente)</label><input type="text" id="fp-aniv-nome" autocapitalize="words" placeholder="Ex: Ana Lima" onblur="this.value=capitalizarNome(this.value)"></div>
         <div class="fs" style="margin-bottom:0">
           <label>Data de aniversário (opcional)</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
@@ -778,21 +781,21 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         </div>
         <input type="hidden" id="fp-aniv-data">
       </div>
-      <div class="fs"><label>Enviado por</label><input type="text" id="fp-remetente" placeholder="Ex: João e Maria (se mais de um)" onblur="this.value=capitalizarNome(this.value)"></div>
+      <div class="fs"><label>Enviado por</label><input type="text" id="fp-remetente" autocapitalize="words" placeholder="Ex: João e Maria (se mais de um)" onblur="this.value=capitalizarNome(this.value)"></div>
       <div class="section-title">Destinatário</div>
       <div class="fs">
         <label>Nome de quem recebeu</label>
-        <input type="text" id="fp-dest-nome" placeholder="Ex: Ana Lima" oninput="buscarDestinatario(this.value)" onblur="this.value=capitalizarNome(this.value)" autocomplete="off">
+        <input type="text" id="fp-dest-nome" autocapitalize="words" placeholder="Ex: Ana Lima" oninput="buscarDestinatario(this.value)" onblur="this.value=capitalizarNome(this.value)" autocomplete="off">
         <input type="hidden" id="fp-dest-id">
         <div id="fp-dest-resultado" style="margin-top:.35rem"></div>
       </div>
-      <div class="fs"><label>Logradouro</label><input type="text" id="fp-dest-logradouro" list="lista-ruas" autocomplete="off" placeholder="Rua..."></div>
+      <div class="fs"><label>Logradouro</label><input type="text" id="fp-dest-logradouro" autocapitalize="words" list="lista-ruas" autocomplete="off" placeholder="Rua..." onblur="this.value=capitalizarNome(this.value)"></div>
       <div class="frow3">
         <div class="fs"><label>Número</label><input type="text" id="fp-dest-numero" placeholder="123"></div>
-        <div class="fs"><label>Complemento</label><input type="text" id="fp-dest-complemento" placeholder="Apto"></div>
-        <div class="fs"><label>Bairro</label><input type="text" id="fp-dest-bairro" list="lista-bairros" autocomplete="off" placeholder="Centro"></div>
+        <div class="fs"><label>Complemento</label><input type="text" id="fp-dest-complemento" autocapitalize="words" placeholder="Apto"></div>
+        <div class="fs"><label>Bairro</label><input type="text" id="fp-dest-bairro" autocapitalize="words" list="lista-bairros" autocomplete="off" placeholder="Centro" onblur="this.value=capitalizarNome(this.value)"></div>
       </div>
-      <div class="fs"><label>Observações</label><textarea id="fp-obs" placeholder="Detalhes especiais, recados..."></textarea></div>
+      <div class="fs"><label>Observações</label><textarea id="fp-obs" autocapitalize="sentences" placeholder="Detalhes especiais, recados..."></textarea></div>
       <div class="fs">
         <label>Fotos do pedido (até 4)</label>
         <input type="hidden" id="fp-foto">
@@ -814,7 +817,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
     <div class="modal-head"><h2>Adicionar vínculo</h2><button class="btn-x" onclick="fechar('modal-vinculo')">×</button></div>
     <div class="modal-body">
       <input type="hidden" id="fv-cli-id">
-      <div class="fs"><label>Buscar pessoa</label><input type="text" id="fv-busca" placeholder="Nome ou WhatsApp..." oninput="buscarVinculo(this.value)"></div>
+      <div class="fs"><label>Buscar pessoa</label><input type="text" id="fv-busca" autocapitalize="words" placeholder="Nome ou WhatsApp..." oninput="buscarVinculo(this.value)"></div>
       <div id="fv-resultado" style="margin-bottom:1rem"></div>
       <div class="fs"><label>Tipo de relação</label>
         <select id="fv-tipo" onchange="toggleAvisoIndicacao(this.value)">
@@ -823,6 +826,10 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
           <option value="ex">Ex</option>
           <option value="mae">Mãe</option>
           <option value="pai">Pai</option>
+          <option value="filho">Filho(a)</option>
+          <option value="irmao">Irmão(ã)</option>
+          <option value="avo">Avó/Avô</option>
+          <option value="neto">Neto(a)</option>
           <option value="familiar">Familiar</option>
           <option value="amigo">Amigo(a)</option>
           <option value="colega">Colega</option>
@@ -833,7 +840,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
           A pessoa escolhida acima entra como <strong>quem indicou</strong> este cliente, e o "Como conheceu" vira <strong>indicação</strong>.
         </div>
       </div>
-      <div class="fs"><label>Detalhe (opcional)</label><input type="text" id="fv-detalhe" placeholder="Ex: esposa, mãe, melhor amiga..."></div>
+      <div class="fs"><label>Detalhe (opcional)</label><input type="text" id="fv-detalhe" autocapitalize="sentences" placeholder="Ex: esposa, mãe, melhor amiga..."></div>
       <div class="form-actions">
         <button class="btn-cancel" onclick="fechar('modal-vinculo')">Cancelar</button>
         <button class="btn-save" onclick="salvarVinculo()">Salvar vínculo</button>
@@ -1000,7 +1007,6 @@ function iniciarApp(){
   preencherSelectsDeOcasiao();
   // com o catálogo carregado, o custo passa a ser achado pelo código
   carregarCatalogo();
-  carregarConferencia(true);
 }
 
 // Verifica se já está logado. O iniciarApp espera o resto do arquivo ser lido:
@@ -1022,7 +1028,6 @@ db.collection('clientes').orderBy('nome').onSnapshot(snap=>{
   // Alertas mini carrega só clientes (sem pedidos) — rápido
   renderAlertasMini();
   atualizarPaineisLaterais();
-  if(typeof confRematch==='function')confRematch();
 },err=>{document.getElementById('lista-clientes').innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><p>${err.message}</p></div>`;});
 
 ['produto','bairro','rua','ocasiao'].forEach(tipo=>{
@@ -1316,7 +1321,13 @@ function atualizarSelectOcasiao(){
   const html=OCASIOES_FIXAS+(extras?`<optgroup label="── Personalizadas ──">${extras}</optgroup>`:'');
   ['fp-ocasiao','lf-ocasiao'].forEach(id=>{const el=document.getElementById(id);if(el){const val=el.value;el.innerHTML=html;el.value=val;}});
 }
-function vinculoLabel(v){return{conjuge:'💑 Cônjuge/Namorado(a)',ficante:'🔥 Ficante',ex:'💔 Ex',mae:'👩 Mãe',pai:'👨 Pai',familiar:'👨‍👩‍👧 Familiar',amigo:'🤝 Amigo(a)',colega:'💼 Colega',indicacao:'🌟 Indicação',outro:'🔗 Outro'}[v]||v;}
+function vinculoLabel(v){return{conjuge:'💑 Cônjuge/Namorado(a)',ficante:'🔥 Ficante',ex:'💔 Ex',mae:'👩 Mãe',pai:'👨 Pai',filho:'🧒 Filho(a)',genitor:'👪 Pai/Mãe',irmao:'👫 Irmão(ã)',avo:'👵 Avó/Avô',neto:'👶 Neto(a)',familiar:'👨‍👩‍👧 Familiar',amigo:'🤝 Amigo(a)',colega:'💼 Colega',indicacao:'🌟 Indicação',outro:'🔗 Outro'}[v]||v;}
+
+/* O laço vale nos dois sentidos, mas nem sempre com o mesmo nome.
+   Se a Aline é Mãe dele, do lado dela ele é Filho(a) — não Mãe.
+   Tipo que não está aqui é simétrico (cônjuge, amigo, colega...) e se copia igual. */
+const VINCULO_INVERSO={mae:'filho',pai:'filho',filho:'genitor',genitor:'filho',avo:'neto',neto:'avo'};
+function inverterVinculo(tipo){return VINCULO_INVERSO[tipo]||tipo;}
 const PTS_META=10;
 function ehResgate(p){return !!(p&&p.produto&&p.produto.startsWith('🎁 Resgate'));}
 function ehFinalizado(p){return p&&(p.status==='finalizado-ok'||p.status==='finalizado-problema');}
@@ -1362,17 +1373,6 @@ function selecionarIndicado(id,nome){
 function ehOcasiaoNamoro(o){
   if(!o||o==='dia-dos-namorados')return false;   // Dia dos Namorados é outra coisa
   return semAcento(o).indexOf('namoro')>-1;
-}
-/* Ocasiões que contam como ANIVERSÁRIO (mostram nome + data do aniversariante e entram nos avisos):
-   "Aniversário", "15 anos", "18 anos", "1 aninho", "Mesversário", "Debutante"…
-   "Aniversário de namoro" fica de fora porque tem função própria (tempo de namoro). */
-function ehOcasiaoAniversario(o){
-  if(!o)return false;
-  if(o==='aniversario')return true;
-  if(ehOcasiaoNamoro(o))return false;
-  const t=semAcento(o);
-  if(/bodas/.test(t))return false;              // bodas = aniversário de casal, outra função
-  return /aniversario|mesversario|aninho|debut/.test(t)||/(^|\D)\d{1,3}\s*anos?(\D|$)/.test(t);
 }
 function _dataValida(iso){
   if(!iso)return null;
@@ -1456,7 +1456,7 @@ function limparCamposNamoro(){
 }
 
 function toggleAniversario(o){
-  document.getElementById('campos-aniversario').style.display=ehOcasiaoAniversario(o)?'block':'none';
+  document.getElementById('campos-aniversario').style.display=o==='aniversario'?'block':'none';
   const cn=document.getElementById('campos-namoro');
   if(cn){
     const mostra=ehOcasiaoNamoro(o);
@@ -1590,7 +1590,7 @@ async function getPedidosTodos(){
 function mudarAba(aba,el){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   el.classList.add('active');
-  ['clientes','alertas','datas','relatorio','oportunidades','resumo','pontos','conferir','cadastros','importar'].forEach(a=>{
+  ['clientes','alertas','datas','relatorio','oportunidades','resumo','pontos','cadastros','importar'].forEach(a=>{
     document.getElementById('aba-'+a).style.display=a===aba?'block':'none';
   });
   // No notebook os paineis laterais nao "abrem" numa pagina nova: eles saem
@@ -1603,7 +1603,6 @@ function mudarAba(aba,el){
   if(aba==='oportunidades')renderOportunidades();
   if(aba==='resumo')renderResumo();
   if(aba==='pontos')renderPontos();
-  if(aba==='conferir')carregarConferencia();
   if(aba==='cadastros')['produto','ocasiao','bairro','rua','problema'].forEach(renderCadastro);
   if(aba==='relatorio'){
     if(!document.getElementById('rel-mes').value)document.getElementById('rel-mes').value=new Date().toISOString().slice(0,7);
@@ -2171,9 +2170,10 @@ function renderDetalhe(c,peds,vinculos){
           ${p.problemaSolucao||p.problemaSolucaoObs?`<div style="margin-top:.25rem;color:#1a6a3a">🛠️ ${p.problemaSolucao||''}${p.problemaSolucao&&p.problemaSolucaoObs?' · ':''}${p.problemaSolucaoObs||''}</div>`:''}
           ${p.problemaResolvido?`<div style="margin-top:.15rem;font-weight:600;color:${p.problemaResolvido==='sim'?'#1a6a3a':p.problemaResolvido==='parcial'?'#8a6a1e':'#a02020'}">${p.problemaResolvido==='sim'?'✅ Resolvido':p.problemaResolvido==='parcial'?'🟡 Resolvido em parte':'❌ Ainda em aberto'}</div>`:''}
         </div>`:''}
+        ${p.pagamentos?.length?`<div style="font-size:12px;color:var(--azul);background:var(--azul-bg);border-radius:6px;padding:.3rem .55rem;margin:.35rem 0;display:inline-block">\u{1F4B3} ${resumoPagamentos(p.pagamentos)}</div>`:''}
         ${p.namoroInicio?(()=>{const _m=mesesEntre(p.namoroInicio,p.data||p.namoroInicio);
           return `<div style="font-size:12px;color:var(--rosa);background:var(--rosa-bg);border-radius:6px;padding:.3rem .55rem;margin:.35rem 0;display:inline-block">\u{1F497} ${_m!==null&&_m>=0?rotuloMarco(_m)+' de namoro':'namoro desde '+p.namoroInicio.split('-').reverse().join('/')}</div>`;})():''}
-        ${p.itens?.length>1?`<div style="margin:.35rem 0;padding:.4rem .6rem;background:var(--branco);border-radius:6px;font-size:12px">${p.itens.map(it=>`<div style="display:flex;justify-content:space-between;padding:.15rem 0;border-bottom:1px solid var(--borda)"><span>${it.produto}${it.cod?` <span style="color:var(--muted);font-size:10px">#${it.cod}</span>`:''}</span><span style="color:var(--verde);font-weight:500">${fmt(it.valor)}</span></div>`).join('')}</div>`:''}
+${(p.itens?.length>1||(p.itens||[]).some(it=>it.adicionais?.length))?`<div style="margin:.35rem 0;padding:.4rem .6rem;background:var(--branco);border-radius:6px;font-size:12px">${p.itens.map(it=>`<div style="display:flex;justify-content:space-between;padding:.15rem 0;border-bottom:1px solid var(--borda)"><span>${it.produto}${it.cod?` <span style="color:var(--muted);font-size:10px">#${it.cod}</span>`:''}</span><span style="color:var(--verde);font-weight:500">${fmt(it.valor)}</span></div>`+(it.adicionais||[]).map(ad=>`<div style="display:flex;justify-content:space-between;padding:.1rem 0 .1rem .9rem;font-size:11.5px;color:var(--azul)"><span>\u21b3 ${ad.nome}</span><span>${ad.valor>0?fmt(ad.valor):''}</span></div>`).join('')).join('')}</div>`:''}
         ${isCan&&p.valorRetido>0?`<div style="font-size:12px;color:var(--danger);font-weight:500;margin-bottom:.3rem">💰 Retido: ${fmt(p.valorRetido)}</div>`:''}
         ${(()=>{const fs=fotosDoPedido(p);if(!fs.length)return '';
           fotosNaTela[p.id]=fs;
@@ -2428,7 +2428,6 @@ async function carregarCatalogo(){
 }
 
 function abrirModalCatalogo(){
-  confAlvoCatalogo=null;
   document.getElementById('cat-busca').value='';
   document.getElementById('modal-catalogo').style.display='flex';
   renderListaCatalogo();
@@ -2471,7 +2470,6 @@ function renderListaCatalogo(){
 function addDoCatalogo(idx){
   const p=catalogo[idx];
   if(!p)return;
-  if(confAlvoCatalogo!==null){const _id=confAlvoCatalogo;confAlvoCatalogo=null;confAddDoCatalogo(_id,p);fechar('modal-catalogo');return;}
   const container=document.getElementById('fp-itens-container');
   // Se a primeira linha estiver vazia, preenche ela em vez de criar outra
   const primeira=container.querySelector('.pedido-item-row');
@@ -2494,6 +2492,230 @@ function renderItensPedido(itens){
   container.innerHTML = itens.map((item,i)=>itemRowHTML(item,i)).join('');
   calcTotalItens();
 }
+/* ============================================================
+   FORMA DE PAGAMENTO
+   Registra COMO foi pago, podendo dividir em várias formas, e
+   calcula a taxa da maquininha usando as porcentagens que você
+   cadastrou no app de precificação.
+
+   A taxa é só informativa: NÃO entra no valor do pedido nem nos
+   pontos do cliente. Ela fica guardada em reais junto com o
+   pedido, então mudar a taxa amanhã não mexe no que já passou.
+   ============================================================ */
+const FORMAS_PAG=['Pix','Dinheiro','Débito','Crédito','Transferência','Outro'];
+const _estiloPag="border:1px solid var(--borda);border-radius:8px;padding:.55rem .6rem;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;background:var(--creme)";
+let taxasPag=null;   // {pix, debito, credito:[12 porcentagens]}
+
+async function carregarTaxasPagamento(){
+  if(taxasPag)return taxasPag;
+  const H={'apikey':CAT_KEY,'Authorization':'Bearer '+CAT_KEY};
+  try{
+    const r=await fetch(CAT_URL+'/rest/v1/custos_fixos?select=taxa_pix,taxa_debito,taxa_credito_parcelas&id=eq.1',{headers:H});
+    if(!r.ok)throw new Error('http '+r.status);
+    const d=(await r.json())[0]||{};
+    taxasPag={
+      pix:parseFloat(d.taxa_pix)||0,
+      debito:parseFloat(d.taxa_debito)||0,
+      credito:Array.isArray(d.taxa_credito_parcelas)?d.taxa_credito_parcelas.map(x=>parseFloat(x)||0):new Array(12).fill(0)
+    };
+    try{localStorage.setItem('taxas_pag',JSON.stringify(taxasPag));}catch(e){}
+  }catch(e){
+    try{const c=localStorage.getItem('taxas_pag');if(c)taxasPag=JSON.parse(c);}catch(e2){}
+    if(!taxasPag)taxasPag={pix:0,debito:0,credito:new Array(12).fill(0)};
+  }
+  return taxasPag;
+}
+
+// Porcentagem que vale para cada forma
+function pctDaForma(forma,parcelas){
+  const t=taxasPag||{pix:0,debito:0,credito:new Array(12).fill(0)};
+  if(forma==='Pix')return t.pix;
+  if(forma==='Débito')return t.debito;
+  if(forma==='Crédito'){
+    const n=Math.min(Math.max(parseInt(parcelas,10)||1,1),12);
+    return t.credito[n-1]||0;
+  }
+  return 0;   // dinheiro, transferência e outro não têm taxa
+}
+function taxaEmReais(forma,parcelas,valor){
+  return Math.round(((Number(valor)||0)*pctDaForma(forma,parcelas)/100)*100)/100;
+}
+
+function pagamentoRowHTML(pag){
+  const forma=(pag&&pag.forma)||'';
+  const valor=(pag&&pag.valor)||'';
+  const parc=(pag&&pag.parcelas)||1;
+  const opts=FORMAS_PAG.map(f=>`<option value="${f}"${forma===f?' selected':''}>${f}</option>`).join('');
+  const parcOpts=Array.from({length:12},(_,i)=>`<option value="${i+1}"${Number(parc)===i+1?' selected':''}>${i+1}x</option>`).join('');
+  return`<div class="pagamento-row" style="margin-bottom:.45rem">
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <select class="pag-forma" onchange="calcPagamentos()" style="flex:2;${_estiloPag}">
+        <option value="">Escolher...</option>${opts}
+      </select>
+      <select class="pag-parcelas" onchange="calcPagamentos()" style="flex:0 0 72px;${_estiloPag};${forma==='Crédito'?'':'display:none'}">${parcOpts}</select>
+      <input type="number" class="pag-valor" placeholder="total" value="${valor}" min="0" step="0.01" oninput="calcPagamentos()" style="flex:1;${_estiloPag}">
+      <button type="button" class="pag-x" onclick="removePagamento(this)" style="background:none;border:1px solid #f0a0a0;border-radius:8px;padding:.5rem .6rem;color:var(--danger);cursor:pointer;font-size:15px;flex-shrink:0">\u00d7</button>
+    </div>
+    <div class="pag-taxa" style="font-size:11px;color:var(--cinza);margin:.15rem 0 0 .15rem"></div>
+  </div>`;
+}
+// Sugere no campo o que você já usou como adicional antes
+function atualizarListaAdicionais(){
+  const dl=document.getElementById('dl-adicionais');
+  if(!dl)return;
+  const nomes=new Set();
+  Object.values(pedidosPorCliente||{}).flat().forEach(p=>
+    (p.itens||[]).forEach(it=>(it.adicionais||[]).forEach(a=>{if(a.nome)nomes.add(a.nome);})));
+  (cadastros.produto||[]).forEach(n=>nomes.add(n));
+  dl.innerHTML=[...nomes].sort().map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');
+}
+
+function renderPagamentos(lista){
+  const c=document.getElementById('fp-pagamentos-container');
+  if(!c)return;
+  const l=(lista&&lista.length)?lista:[{forma:'',valor:''}];
+  c.innerHTML=l.map(pagamentoRowHTML).join('');
+  calcPagamentos();
+  if(!taxasPag)carregarTaxasPagamento().then(calcPagamentos);
+}
+function addPagamento(){
+  const c=document.getElementById('fp-pagamentos-container');
+  const d=document.createElement('div');
+  d.innerHTML=pagamentoRowHTML(null);
+  c.appendChild(d.firstChild);
+  calcPagamentos();
+}
+function removePagamento(btn){
+  const c=document.getElementById('fp-pagamentos-container');
+  if(c.querySelectorAll('.pagamento-row').length<=1){
+    const r=c.querySelector('.pagamento-row');
+    r.querySelector('.pag-forma').value='';
+    r.querySelector('.pag-valor').value='';
+  } else {
+    btn.closest('.pagamento-row').remove();
+    // voltou a ser uma forma só: o valor antigo não vale mais, é o total
+    const rest=c.querySelectorAll('.pagamento-row');
+    if(rest.length===1)rest[0].querySelector('.pag-valor').value='';
+  }
+  calcPagamentos();
+}
+function totalDoPedidoForm(){
+  const itens=Array.from(document.querySelectorAll('.item-valor')).reduce((s,el)=>s+(parseFloat(el.value)||0),0);
+  const frete=parseFloat(document.getElementById('fp-entrega')?.value)||0;
+  return itens+frete;
+}
+// Le as formas ja com a taxa calculada em reais
+function lerPagamentos(){
+  const total=totalDoPedidoForm();
+  const linhas=Array.from(document.querySelectorAll('.pagamento-row'));
+  const brutos=linhas.map(r=>({
+    forma:r.querySelector('.pag-forma').value,
+    parcelas:parseInt(r.querySelector('.pag-parcelas').value,10)||1,
+    valor:parseFloat(r.querySelector('.pag-valor').value)||0
+  })).filter(x=>x.forma);
+  // uma forma so e sem valor digitado = o total do pedido
+  if(brutos.length===1&&!brutos[0].valor)brutos[0].valor=total;
+  return brutos.map(x=>({
+    forma:x.forma,
+    parcelas:x.forma==='Crédito'?x.parcelas:null,
+    valor:x.valor,
+    taxa:taxaEmReais(x.forma,x.parcelas,x.valor)
+  }));
+}
+function calcPagamentos(){
+  const c=document.getElementById('fp-pagamentos-container');
+  const dica=document.getElementById('fp-pag-dica');
+  if(!c||!dica)return;
+  const linhas=c.querySelectorAll('.pagamento-row');
+  const uma=linhas.length===1;
+  linhas.forEach(r=>{
+    const forma=r.querySelector('.pag-forma').value;
+    r.querySelector('.pag-parcelas').style.display=forma==='Crédito'?'block':'none';
+    r.querySelector('.pag-x').style.visibility=uma?'hidden':'visible';
+    r.querySelector('.pag-valor').placeholder=uma?'total':'R$';
+  });
+  const pags=lerPagamentos();
+  const total=totalDoPedidoForm();
+  // taxa linha a linha
+  let i=0;
+  linhas.forEach(r=>{
+    const el=r.querySelector('.pag-taxa');
+    const forma=r.querySelector('.pag-forma').value;
+    if(!forma){el.textContent='';return;}
+    const pg=pags[i++]; if(!pg){el.textContent='';return;}
+    const pct=pctDaForma(pg.forma,pg.parcelas);
+    el.textContent=pct>0?('taxa '+pct.toLocaleString('pt-BR')+'% = '+fmt(pg.taxa)):'sem taxa';
+  });
+  if(!pags.length){dica.textContent='Opcional — serve para saber depois como cada venda foi paga e quanto foi de taxa.';return;}
+  const soma=pags.reduce((s,x)=>s+x.valor,0);
+  const taxaTotal=pags.reduce((s,x)=>s+x.taxa,0);
+  let txt='';
+  if(uma&&soma===total)txt='Tudo em <strong>'+pags[0].forma+'</strong> — '+fmt(total)+'.';
+  else{
+    const dif=Math.round((total-soma)*100)/100;
+    txt='Somado: <strong>'+fmt(soma)+'</strong> de '+fmt(total);
+    if(Math.abs(dif)<0.01)txt+=' ✓';
+    else if(dif>0)txt+=' · <span style="color:var(--laranja)">faltam '+fmt(dif)+'</span>';
+    else txt+=' · <span style="color:var(--danger)">passou '+fmt(-dif)+'</span>';
+  }
+  if(taxaTotal>0)txt+='<br>Taxa da maquininha: <strong>'+fmt(taxaTotal)+'</strong> · <span style="color:var(--muted)">não entra no valor do pedido nem nos pontos</span>';
+  dica.innerHTML=txt;
+}
+// Resumo curto para o card do pedido
+function resumoPagamentos(pags){
+  if(!pags||!pags.length)return '';
+  const nome=x=>x.forma+(x.parcelas>1?' '+x.parcelas+'x':'');
+  if(pags.length===1)return nome(pags[0]);
+  return pags.map(x=>nome(x)+' '+fmt(x.valor)).join(' · ');
+}
+
+/* ============================================================
+   ADICIONAIS
+   O que vai junto de um produto e não é venda separada: um Ferrero
+   a mais, uma rosa extra, um balão. Tem valor próprio, que soma no
+   total, mas quem conta como produto vendido é o item pai — senão
+   o ranking de produtos fica cheio de adicional.
+   ============================================================ */
+function adicionalRowHTML(ad){
+  const nome=(ad&&ad.nome)||'';
+  const valor=(ad&&ad.valor)||'';
+  return`<div class="adicional-row">
+    <span style="font-size:12px;color:var(--azul);flex-shrink:0">\u21b3</span>
+    <input type="text" class="ad-nome" placeholder="Ex: Ferrero Rocher" value="${nome.replace(/"/g,'&quot;')}" autocapitalize="words" list="dl-adicionais">
+    <input type="number" class="ad-valor" placeholder="R$" value="${valor}" min="0" step="0.01" oninput="calcTotalItens()">
+    <button type="button" class="ad-x" onclick="removeAdicional(this)" title="Tirar este adicional">\u00d7</button>
+  </div>`;
+}
+function addAdicional(btn){
+  const cx=btn.closest('.pedido-item-row').querySelector('.item-adicionais');
+  const d=document.createElement('div');
+  d.innerHTML=adicionalRowHTML(null);
+  cx.appendChild(d.firstChild);
+  cx.lastChild.querySelector('.ad-nome').focus();
+  calcTotalItens();
+}
+function removeAdicional(btn){
+  btn.closest('.adicional-row').remove();
+  calcTotalItens();
+}
+// Os adicionais de UMA linha de produto
+function lerAdicionais(row){
+  return Array.from(row.querySelectorAll('.adicional-row')).map(r=>({
+    nome:r.querySelector('.ad-nome').value.trim(),
+    valor:parseFloat(r.querySelector('.ad-valor').value)||0
+  })).filter(a=>a.nome);
+}
+// Soma dos adicionais do pedido inteiro
+function somaAdicionais(){
+  return Array.from(document.querySelectorAll('.adicional-row'))
+    .reduce((s,r)=>s+(parseFloat(r.querySelector('.ad-valor').value)||0),0);
+}
+// Como o adicional aparece no card do pedido e nos textos
+function textoAdicionais(ads){
+  if(!ads||!ads.length)return '';
+  return ads.map(a=>a.nome+(a.valor>0?' '+fmt(a.valor):'')).join(' \u00b7 ');
+}
+
 function itemRowHTML(item,i){
   const dlId='dl-item-'+i+'-'+Date.now();
   const opts=cadastros.produto.map(v=>`<option value="${v}">`).join('');
@@ -2507,6 +2729,8 @@ function itemRowHTML(item,i){
     </div>
     <input type="hidden" class="item-cod" value="${_cod}">
     <div class="item-cod-label" style="font-size:11px;color:var(--verde);margin:.25rem 0 0 .15rem;${_cod?'':'display:none'}">✓ #${_cod} · do catálogo</div>
+    <div class="item-adicionais">${(item.adicionais||[]).map(adicionalRowHTML).join('')}</div>
+    <button type="button" class="btn-add-adicional" onclick="addAdicional(this)">+ adicional</button>
   </div>`;
 }
 /* O código só vale enquanto o nome for o do catálogo. Se você editar
@@ -2540,7 +2764,8 @@ function removeItemPedido(btn){
   calcTotalItens();
 }
 function calcTotalItens(){
-  const total = Array.from(document.querySelectorAll('.item-valor')).reduce((s,el)=>s+(parseFloat(el.value)||0),0);
+  const total = Array.from(document.querySelectorAll('.item-valor')).reduce((s,el)=>s+(parseFloat(el.value)||0),0)
+              + somaAdicionais();
   const label = document.getElementById('fp-total-label');
   if(label) label.textContent = 'R$ '+total.toFixed(2).replace('.',',');
   // total com o frete, só para conferir na hora de cobrar
@@ -2619,6 +2844,8 @@ function abrirFormPedido(cliId,pedido=null){
   document.getElementById('fp-problema-solucao-obs').value=pedido?.problemaSolucaoObs||'';
   document.getElementById('fp-problema-resolvido').value=pedido?.problemaResolvido||'';
   toggleCancelado(stValido);
+  renderPagamentos(pedido?.pagamentos||[]);
+  atualizarListaAdicionais();
   const _ni=document.getElementById('fp-namoro-inicio');
   if(_ni){_ni.value=pedido?.namoroInicio||'';}
   const _nq=document.getElementById('fp-namoro-qtd'); if(_nq)_nq.value='';
@@ -2642,7 +2869,7 @@ function salvarRascunho(cliId){
   if(document.getElementById('fp-ped-id')?.value)return;
   if(document.getElementById('modal-pedido')?.style.display!=='flex')return;
   const itensEls=document.querySelectorAll('.pedido-item-row');
-  const itens=Array.from(itensEls).map(row=>({produto:row.querySelector('.item-produto').value.trim(),valor:parseFloat(row.querySelector('.item-valor').value)||0,cod:(row.querySelector('.item-cod')?.value||'').trim()})).filter(i=>i.produto);
+  const itens=Array.from(itensEls).map(row=>({produto:row.querySelector('.item-produto').value.trim(),valor:parseFloat(row.querySelector('.item-valor').value)||0,cod:(row.querySelector('.item-cod')?.value||'').trim(),adicionais:lerAdicionais(row)})).filter(i=>i.produto);
   const rascunho={itens,entrega:parseFloat(document.getElementById('fp-entrega')?.value)||0,data:document.getElementById('fp-data')?.value||'',dataConfirmacao:document.getElementById('fp-data-conf')?.value||'',status:document.getElementById('fp-status')?.value||'',ocasiao:document.getElementById('fp-ocasiao')?.value||'',obs:document.getElementById('fp-obs')?.value.trim()||'',destNome:capitalizarNome(document.getElementById('fp-dest-nome')?.value.trim()||''),destTel:document.getElementById('fp-dest-tel')?.value?.trim()||'',destBairro:document.getElementById('fp-dest-bairro')?.value.trim()||'',remetente:capitalizarNome(document.getElementById('fp-remetente')?.value.trim()||'')};
   if(itens.length)sessionStorage.setItem('rascunho-pedido-'+cliId,JSON.stringify(rascunho));
 }
@@ -2668,11 +2895,14 @@ async function salvarPedido(){
   const itens = Array.from(itensEls).map(row=>({
     produto: row.querySelector('.item-produto').value.trim(),
     valor: parseFloat(row.querySelector('.item-valor').value)||0,
-    cod: (row.querySelector('.item-cod')?.value||'').trim()
+    cod: (row.querySelector('.item-cod')?.value||'').trim(),
+    adicionais: lerAdicionais(row)
   })).filter(i=>i.produto);
   if(!itens.length){alert('Informe pelo menos um produto.');_liberar();return;}
   const produto = itens.map(i=>i.produto).join(', ');
-  const valor = itens.reduce((s,i)=>s+i.valor,0);
+  // o adicional é dinheiro que a cliente pagou: entra no valor do pedido
+  const valor = itens.reduce((s,i)=>s+i.valor+(i.adicionais||[]).reduce((a,x)=>a+(Number(x.valor)||0),0),0);
+  const pagamentos=lerPagamentos();   // ja vem com valor e taxa resolvidos
   const destLogr=document.getElementById('fp-dest-logradouro').value.trim();
   const destNum=document.getElementById('fp-dest-numero').value.trim();
   const destComp=document.getElementById('fp-dest-complemento').value.trim();
@@ -2702,7 +2932,7 @@ async function salvarPedido(){
     }
   }
 
-  const dados={produto,valor,itens,entrega:parseFloat(document.getElementById('fp-entrega')?.value)||0,data:document.getElementById('fp-data')?.value||'',dataConfirmacao:document.getElementById('fp-data-conf')?.value||'',status,valorRetido:status==='cancelado'?(parseFloat(document.getElementById('fp-retido')?.value)||0):0,problemaTipo:status==='finalizado-problema'?(document.getElementById('fp-problema-tipo')?.value==='__outro'?'Outro':(document.getElementById('fp-problema-tipo')?.value||'')):'',problemaObs:status==='finalizado-problema'?(document.getElementById('fp-problema-obs')?.value.trim()||''):'',problemaSolucao:status==='finalizado-problema'?(document.getElementById('fp-problema-solucao-tipo')?.value||''):'',problemaSolucaoObs:status==='finalizado-problema'?(document.getElementById('fp-problema-solucao-obs')?.value.trim()||''):'',problemaResolvido:status==='finalizado-problema'?(document.getElementById('fp-problema-resolvido')?.value||''):'',ocasiao:document.getElementById('fp-ocasiao')?.value||'',namoroInicio:ehOcasiaoNamoro(document.getElementById('fp-ocasiao')?.value)?(document.getElementById('fp-namoro-inicio')?.value||''):'',anivNome:ehOcasiaoAniversario(document.getElementById('fp-ocasiao')?.value)?capitalizarNome(document.getElementById('fp-aniv-nome')?.value.trim()||''):'',anivId:ehOcasiaoAniversario(document.getElementById('fp-ocasiao')?.value)?(document.getElementById('fp-aniv-id')?.value||''):'',anivData:ehOcasiaoAniversario(document.getElementById('fp-ocasiao')?.value)?(document.getElementById('fp-aniv-data')?.value||''):'',remetente:capitalizarNome(document.getElementById('fp-remetente')?.value.trim()||''),destNome:capitalizarNome(document.getElementById('fp-dest-nome')?.value.trim()||''),destId,destTel:document.getElementById('fp-dest-tel')?.value?.trim()||'',destLogradouro:destLogr,destNumero:destNum,destComplemento:destComp,destBairro,destEnd:[destLogr,destNum,destComp].filter(Boolean).join(', '),obs:document.getElementById('fp-obs')?.value.trim()||'',foto:fotosPedido[0]||'',fotos:fotosPedido.slice(),atualizado:new Date().toISOString()};
+  const dados={produto,valor,itens,entrega:parseFloat(document.getElementById('fp-entrega')?.value)||0,data:document.getElementById('fp-data')?.value||'',dataConfirmacao:document.getElementById('fp-data-conf')?.value||'',status,valorRetido:status==='cancelado'?(parseFloat(document.getElementById('fp-retido')?.value)||0):0,problemaTipo:status==='finalizado-problema'?(document.getElementById('fp-problema-tipo')?.value==='__outro'?'Outro':(document.getElementById('fp-problema-tipo')?.value||'')):'',problemaObs:status==='finalizado-problema'?(document.getElementById('fp-problema-obs')?.value.trim()||''):'',problemaSolucao:status==='finalizado-problema'?(document.getElementById('fp-problema-solucao-tipo')?.value||''):'',problemaSolucaoObs:status==='finalizado-problema'?(document.getElementById('fp-problema-solucao-obs')?.value.trim()||''):'',problemaResolvido:status==='finalizado-problema'?(document.getElementById('fp-problema-resolvido')?.value||''):'',pagamentos,ocasiao:document.getElementById('fp-ocasiao')?.value||'',namoroInicio:ehOcasiaoNamoro(document.getElementById('fp-ocasiao')?.value)?(document.getElementById('fp-namoro-inicio')?.value||''):'',anivNome:document.getElementById('fp-ocasiao')?.value==='aniversario'?capitalizarNome(document.getElementById('fp-aniv-nome')?.value.trim()||''):'',anivId:document.getElementById('fp-ocasiao')?.value==='aniversario'?(document.getElementById('fp-aniv-id')?.value||''):'',anivData:document.getElementById('fp-ocasiao')?.value==='aniversario'?(document.getElementById('fp-aniv-data')?.value||''):'',remetente:capitalizarNome(document.getElementById('fp-remetente')?.value.trim()||''),destNome:capitalizarNome(document.getElementById('fp-dest-nome')?.value.trim()||''),destId,destTel:document.getElementById('fp-dest-tel')?.value?.trim()||'',destLogradouro:destLogr,destNumero:destNum,destComplemento:destComp,destBairro,destEnd:[destLogr,destNum,destComp].filter(Boolean).join(', '),obs:document.getElementById('fp-obs')?.value.trim()||'',foto:fotosPedido[0]||'',fotos:fotosPedido.slice(),atualizado:new Date().toISOString()};
   itens.forEach(it=>{if(it.produto)autoSalvarCadastro('produto',it.produto);});
   if(status==='finalizado-problema'){
     const _pt=document.getElementById('fp-problema-tipo')?.value||'';
@@ -2723,7 +2953,7 @@ async function salvarPedido(){
   if(dados.anivId&&dados.anivId!==cliId&&dados.status?.startsWith('finalizado')){
     const anivC=clientes.find(x=>x.id===dados.anivId);
     if(anivC){
-      const recInfo={produto:dados.produto,valor:dados.valor,data:dados.data,ocasiao:dados.ocasiao||'aniversario',deQuem:clientes.find(x=>x.id===cliId)?.nome||''};
+      const recInfo={produto:dados.produto,valor:dados.valor,data:dados.data,ocasiao:'aniversario',deQuem:clientes.find(x=>x.id===cliId)?.nome||''};
       const recAtual=anivC.recebimentos||[];
       const updates={};
       if(!recAtual.some(r=>r.produto===recInfo.produto&&r.data===recInfo.data)){
@@ -2870,7 +3100,7 @@ async function salvarVinculo(){
   const detA=tipo==='indicacao'?'Indicou este cliente':detalhe;
   const detB=tipo==='indicacao'?'Indicado por':detalhe;
   const vinA={idVinculado:vinculoDestino.id,nomeVinculado:vinculoDestino.nome,tipo,detalhe:detA,criado:new Date().toISOString()};
-  const vinB={idVinculado:cliId,nomeVinculado:c?.nome||'',tipo,detalhe:detB,criado:new Date().toISOString()};
+  const vinB={idVinculado:cliId,nomeVinculado:c?.nome||'',tipo:inverterVinculo(tipo),detalhe:detB,criado:new Date().toISOString()};
   await db.collection('clientes').doc(cliId).collection('vinculos').add(vinA);
   await db.collection('clientes').doc(vinculoDestino.id).collection('vinculos').add(vinB);
 
@@ -2976,6 +3206,45 @@ async function renderResumo(){
   const orig={};clientes.forEach(c=>{const o=c.origem||'não informado';orig[o]=(orig[o]||0)+1;});
   const topOrig=Object.entries(orig).sort((a,b)=>b[1]-a[1]).slice(0,5);
   if(topOrig.length){html+=`<div class="resumo-card"><h3>📣 Como nos conheceram</h3>`;const mx=topOrig[0][1]||1;html+=topOrig.map(([o,n])=>`<div class="bar-row"><div class="bar-label"><span>${o}</span><span style="color:var(--muted)">${n}</span></div><div class="bar-track"><div class="bar-fill" style="background:var(--verde-claro);width:${Math.round(n/mx*100)}%"></div></div></div>`).join('');html+='</div>';}
+  // Adicionais mais pedidos — quem mais aceita upgrade e quanto rende
+  const _ads={};
+  let _pedComAd=0, _pedTotal=0;
+  Object.values(pedidosPorCliente).flat().forEach(p=>{
+    if(!p.status?.startsWith('finalizado'))return;
+    _pedTotal++;
+    let temAd=false;
+    (p.itens||[]).forEach(it=>(it.adicionais||[]).forEach(a=>{
+      const n=(a.nome||'').trim(); if(!n)return;
+      temAd=true;
+      if(!_ads[n])_ads[n]={nome:n,qtd:0,valor:0};
+      _ads[n].qtd++; _ads[n].valor+=Number(a.valor)||0;
+    }));
+    if(temAd)_pedComAd++;
+  });
+  const _adLista=Object.values(_ads).sort((a,b)=>b.qtd-a.qtd);
+  if(_adLista.length){
+    const mx=_adLista[0].qtd||1;
+    const totalAd=_adLista.reduce((a,t)=>a+t.valor,0);
+    const pct=_pedTotal?Math.round(_pedComAd/_pedTotal*100):0;
+    html+=`<div class="resumo-card"><h3>\u21b3 Adicionais mais pedidos</h3>`;
+    html+=`<p style="font-size:12px;color:var(--muted);margin:-.4rem 0 .75rem">${_pedComAd} de ${_pedTotal} pedidos levaram algum adicional (${pct}%) \u00b7 ${fmt(totalAd)} no total.</p>`;
+    html+=_adLista.map(t=>`<div class="bar-row"><div class="bar-label"><span>${t.nome}</span><span style="color:var(--muted)">${t.qtd}x \u00b7 ${fmt(t.valor)}</span></div><div class="bar-track"><div class="bar-fill" style="background:var(--azul);width:${Math.round(t.qtd/mx*100)}%"></div></div></div>`).join('');
+    html+='</div>';
+  }
+
+  // Formas de pagamento — estatística geral
+  const _pedsPag=Object.values(pedidosPorCliente).flat().filter(p=>p.status?.startsWith('finalizado'));
+  const _ag=agruparPagamentos(_pedsPag);
+  if(_ag.lista.length){
+    const mx=_ag.lista[0].valor||1;
+    const taxaTotal=_ag.lista.reduce((a,t)=>a+t.taxa,0);
+    html+=`<div class="resumo-card"><h3>\u{1F4B3} Formas de pagamento</h3>`;
+    html+=_ag.lista.map(t=>`<div class="bar-row"><div class="bar-label"><span>${t.forma}</span><span style="color:var(--muted)">${t.qtd}x \u00b7 ${fmt(t.valor)}</span></div><div class="bar-track"><div class="bar-fill" style="background:var(--azul);width:${Math.round(t.valor/mx*100)}%"></div></div>${t.taxa>0?`<div style="font-size:11px;color:var(--danger);margin-top:1px">taxa ${fmt(t.taxa)}</div>`:''}</div>`).join('');
+    if(taxaTotal>0)html+=`<div style="border-top:1px solid var(--borda);margin-top:.5rem;padding-top:.5rem;font-size:12.5px;display:flex;justify-content:space-between;color:var(--danger)"><span>Total de taxas</span><strong>${fmt(taxaTotal)}</strong></div>`;
+    if(_ag.semInfo>0)html+=`<div style="font-size:11px;color:var(--muted);margin-top:.3rem">${_ag.semInfo} venda${_ag.semInfo!==1?'s':''} sem forma anotada</div>`;
+    html+='</div>';
+  }
+
   // Produtos mais vendidos
   const prods={};Object.values(pedidosPorCliente).flat().filter(p=>p.status?.startsWith('finalizado')).forEach(p=>{const pr=p.produto||'Outros';prods[pr]=(prods[pr]||0)+1;});
   const topProds=Object.entries(prods).sort((a,b)=>b[1]-a[1]).slice(0,8);
@@ -3019,6 +3288,7 @@ async function renderRelatorio(){
   }).join('');
   if(temCusto)html+=`<div style="background:var(--verde-bg);border:1px solid var(--verde-claro);border-radius:10px;padding:.85rem;margin-top:.5rem"><div style="font-size:12px;color:var(--cinza);margin-bottom:.3rem">TOTAL DO MÊS</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem"><span><small style="color:var(--cinza)">Receita: </small><strong>${fmt(totalReceita)}</strong></span><span><small style="color:var(--cinza)">Custo: </small><strong>${fmt(totalCusto)}</strong></span><span><small style="color:var(--cinza)">Lucro: </small><strong style="color:#2a7a2a;font-size:15px">${fmt(lucroTotal)}</strong></span></div></div>`;
   html+=blocoClientesDoMes(mes,todosPedidos);
+  html+=blocoPagamentos(todosPedidos);
   html+=blocoProblemas(mes);
   document.getElementById('rel-conteudo').innerHTML=html;
 }
@@ -3473,6 +3743,49 @@ async function renderOportunidades(){
     +opOrigemBairro(vendas);
 }
 
+// Como as vendas do mes foram pagas. A taxa da maquininha nao entra:
+// aqui e so o dinheiro que a cliente passou, por forma.
+function agruparPagamentos(peds){
+  const porForma={};
+  let comInfo=0;
+  (peds||[]).forEach(p=>{
+    if(!p.pagamentos||!p.pagamentos.length)return;
+    comInfo++;
+    p.pagamentos.forEach(x=>{
+      const f=(x.forma||'').trim(); if(!f)return;
+      const chave=f+(x.parcelas>1?' '+x.parcelas+'x':'');
+      if(!porForma[chave])porForma[chave]={forma:chave,qtd:0,valor:0,taxa:0};
+      porForma[chave].qtd++;
+      porForma[chave].valor+=Number(x.valor)||0;
+      porForma[chave].taxa+=Number(x.taxa)||0;
+    });
+  });
+  return {lista:Object.values(porForma).sort((a,b)=>b.valor-a.valor), comInfo, semInfo:(peds||[]).length-comInfo};
+}
+function blocoPagamentos(peds){
+  const {lista,semInfo}=agruparPagamentos(peds);
+  if(!lista.length)return '';
+  const maior=lista[0].valor||1;
+  const taxaTotal=lista.reduce((s,t)=>s+t.taxa,0);
+  const recebido=lista.reduce((s,t)=>s+t.valor,0);
+  return `<div style="background:var(--azul-bg);border:1px solid #c5d8f0;border-radius:10px;padding:.85rem;margin-top:.9rem">
+    <div style="font-size:13px;font-weight:600;color:var(--azul);margin-bottom:.6rem">\u{1F4B3} Como foi pago</div>
+    ${lista.map(t=>`<div style="margin-bottom:.55rem">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#2b5484">
+        <span>${t.forma}</span><span><strong>${t.qtd}x</strong> \u00b7 ${fmt(t.valor)}</span></div>
+      <div style="height:6px;background:#d6e4f5;border-radius:4px;margin-top:3px;overflow:hidden">
+        <div style="height:100%;width:${Math.round((t.valor/maior)*100)}%;background:var(--azul);border-radius:4px"></div></div>
+      ${t.taxa>0?`<div style="font-size:11px;color:var(--danger);margin-top:2px">taxa ${fmt(t.taxa)}</div>`:''}
+    </div>`).join('')}
+    <div style="border-top:1px solid #c5d8f0;margin-top:.5rem;padding-top:.5rem;font-size:12.5px;color:#2b5484;display:flex;justify-content:space-between">
+      <span>Recebido</span><strong>${fmt(recebido)}</strong></div>
+    ${taxaTotal>0?`<div style="font-size:12.5px;color:var(--danger);display:flex;justify-content:space-between">
+      <span>Taxas da maquininha no m\u00eas</span><strong>\u2212 ${fmt(taxaTotal)}</strong></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:.25rem">S\u00f3 informativo \u2014 n\u00e3o entra no valor dos pedidos nem nos pontos.</div>`:''}
+    ${semInfo>0?`<div style="font-size:11px;color:var(--muted);margin-top:.3rem">${semInfo} venda${semInfo!==1?'s':''} sem forma de pagamento anotada</div>`:''}
+  </div>`;
+}
+
 // Quais problemas mais aconteceram no mes, do mais frequente pro menos.
 function blocoProblemas(mes){
   const comProblema=Object.values(pedidosPorCliente).flat().filter(p=>
@@ -3689,7 +4002,8 @@ async function exportarTudoCSV(){
   const cab=['cliente_id','cliente','whatsapp','whatsapp_2','bairro','cidade','como_conheceu','cliente_desde',
              'pedido_data','data_confirmacao','dias_antecedencia','produto','item_de',
              'valor_item','valor_pedido','frete','status','ocasiao','aniversariante',
-             'problema_tipo','problema_obs','problema_solucao','problema_solucao_obs','problema_resolvido'];
+             'problema_tipo','problema_obs','problema_solucao','problema_solucao_obs','problema_resolvido',
+             'formas_pagamento','taxa_total','adicionais','valor_adicionais'];
   const linhas=[cab];
   let nPed=0, nLin=0, idx=0;
 
@@ -3716,14 +4030,19 @@ async function exportarTudoCSV(){
         : [];
       const cauda=[Number(p.valor)||0, Number(p.entrega)||0, p.status||'', p.ocasiao||'',
                    anon?'':(p.anivNome||''), p.problemaTipo||'', p.problemaObs||'',
-                   p.problemaSolucao||'', p.problemaSolucaoObs||'', p.problemaResolvido||''];
+                   p.problemaSolucao||'', p.problemaSolucaoObs||'', p.problemaResolvido||'',
+                   (p.pagamentos||[]).map(x=>x.forma+(x.parcelas>1?' '+x.parcelas+'x':'')+' '+(Number(x.valor)||0).toFixed(2)).join(' | '),
+                   (p.pagamentos||[]).reduce((a,x)=>a+(Number(x.taxa)||0),0).toFixed(2)];
+      // os adicionais são de cada item, então vão por linha, no fim
+      const colsAd=it=>[(it.adicionais||[]).map(a=>a.nome+(a.valor>0?' '+(Number(a.valor)||0).toFixed(2):'')).join(' | '),
+                        (it.adicionais||[]).reduce((x,a)=>x+(Number(a.valor)||0),0).toFixed(2)];
       if(itens.length){
         itens.forEach((it,k)=>{
           linhas.push([...base, (it.produto||'').trim(), (k+1)+'/'+itens.length,
-                       Number(it.valor)||0, ...cauda]); nLin++;
+                       Number(it.valor)||0, ...cauda, ...colsAd(it)]); nLin++;
         });
       } else {
-        linhas.push([...base, p.produto||'Sem nome', '1/1', Number(p.valor)||0, ...cauda]); nLin++;
+        linhas.push([...base, p.produto||'Sem nome', '1/1', Number(p.valor)||0, ...cauda, '', '0.00']); nLin++;
       }
     }
   }
@@ -3773,245 +4092,6 @@ window.addEventListener('resize',()=>{
 });
 window._eraNotebook=ehNotebook();
 
-
-// ── CONFERIR PEDIDOS DA COMANDA ───────────────────────────────────────
-// A Comanda grava os pedidos no Supabase (tabela "pedidos"). Quando um deles
-// é marcado como finalizado, aparece aqui para você conferir e lançar no
-// histórico do cliente. Nada é gravado no cliente sem você clicar em Lançar.
-let confLista=[],confEdits={},confErro='',confCarregando=false;
-const confEsc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const confFmtTel=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length>11&&d.indexOf('55')===0)d=d.slice(2);d=d.slice(0,11);if(!d)return'';if(d.length<=2)return'('+d;const dd=d.slice(0,2),r=d.slice(2);if(d.length<=6)return'('+dd+') '+r;if(d.length<=10)return'('+dd+') '+r.slice(0,4)+'-'+r.slice(4);return'('+dd+') '+r.slice(0,1)+' '+r.slice(1,5)+'-'+r.slice(5);};
-const confDig=t=>String(t||'').replace(/\D/g,'');
-const confHdr=()=>({apikey:CAT_KEY,Authorization:'Bearer '+CAT_KEY,'Content-Type':'application/json'});
-
-function confAcharCliente(tel){
-  const d=confDig(tel); if(d.length<8)return null;
-  const f=d.slice(-8);
-  return clientes.find(c=>confDig(c.whats).slice(-8)===f||(c.whats2&&confDig(c.whats2).slice(-8)===f))||null;
-}
-function confPadrao(row){
-  const s=row.state||{},its=s.its||[];
-  const itens=its.map(it=>{
-    const ad=it.adicionais||[];
-    const adTxt=ad.map(a=>(a.qtd>1?a.qtd+'x ':'')+a.nome).join(', ');
-    return{produto:(it.q>1?it.q+'x ':'')+it.n+(adTxt?' (+ '+adTxt+')':''),
-      valor:(it.q||1)*(it.u||0)+ad.reduce((t,a)=>t+(a.valor||0),0),cod:it.cod||''};
-  });
-  const desc=parseFloat(s.desc)||0;
-  const idMs=Number(row.id);
-  const cli=confAcharCliente(s.ctel);
-  return{cliId:cli?cli.id:'',cliTxt:cli?(cli.whats||''):'',itens,desconto:desc,
-    entrega:parseFloat(s.taxa)||0,
-    data:s.dped||row.data||'',dataConf:idMs>1e12?new Date(idMs).toISOString().slice(0,10):'',
-    status:'finalizado-ok',retido:0,problTipo:'',problObs:'',problSol:'',problResolvido:'',problSolObs:'',
-    ocasiao:'',namoroInicio:'',anivNome:s.presenteado||s.e_recebe||'',anivData:'',
-    remetente:s.remetente||'',destNome:s.e_recebe||s.presenteado||'',destTel:s.e_wpp||'',
-    destLogr:s.e_end||'',destNum:'',destComp:s.e_comp||'',destBairro:s.e_bairro||'',obs:s.obs||''};
-}
-const confSomaItens=d=>d.itens.reduce((t,i)=>t+(Number(i.valor)||0),0)-(Number(d.desconto)||0);
-const confFmtBRL=v=>'R$ '+(Number(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-function confDados(row){return confEdits[row.id]||(confEdits[row.id]=confPadrao(row));}
-
-async function carregarConferencia(silencioso){
-  confCarregando=true;confErro='';if(!silencioso)renderConferir();
-  try{
-    const r=await fetch(CAT_URL+'/rest/v1/pedidos?select=*&order=data.desc&limit=500',{headers:confHdr()});
-    if(!r.ok)throw new Error('Supabase respondeu '+r.status);
-    const rows=await r.json();
-    confLista=rows.filter(p=>p.state&&p.state.finalizado&&!p.state.lancadoClientes);
-  }catch(e){confErro=e.message;}
-  confCarregando=false;renderConferir();
-}
-function confRematch(){
-  let mudou=false;
-  confLista.forEach(row=>{const d=confDados(row);if(!d.cliId){const c=confAcharCliente((row.state||{}).ctel);if(c){d.cliId=c.id;d.cliTxt=c.whats||'';mudou=true;}}});
-  const vis=document.getElementById('aba-conferir');
-  if(mudou&&vis&&vis.style.display!=='none')renderConferir();else atualizarBadgeConferir();
-}
-function atualizarBadgeConferir(){
-  const b=document.getElementById('conf-badge');if(b)b.textContent=confLista.length?'('+confLista.length+')':'';
-}
-function confSetItem(id,i,campo,valor){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const it=confDados(row).itens[i];if(!it)return;
-  it[campo]=campo==='valor'?(parseFloat(String(valor).replace(',','.'))||0):valor;
-  confAtualizarTotais(id);
-}
-function confAddItem(id){const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;confDados(row).itens.push({produto:'',valor:0,cod:''});renderConferir();}
-function confDelItem(id,i){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const d=confDados(row);
-  if(d.itens.length<=1){alert('O pedido precisa ter pelo menos um item.');return;}
-  d.itens.splice(i,1);renderConferir();
-}
-let confAlvoCatalogo=null;
-function confAbrirCatalogo(id){abrirModalCatalogo();confAlvoCatalogo=id;}
-function confAddDoCatalogo(id,p){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const d=confDados(row),ult=d.itens[d.itens.length-1];
-  const novo={produto:p.nome,valor:p.preco||0,cod:p.cod||''};
-  if(ult&&!(ult.produto||'').trim()&&!Number(ult.valor))d.itens[d.itens.length-1]=novo;else d.itens.push(novo);
-  renderConferir();
-}
-function confAtualizarTotais(id){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const d=confDados(row);
-  const a=document.getElementById('conf-tp-'+id),b=document.getElementById('conf-tg-'+id);
-  if(a)a.textContent=confFmtBRL(confSomaItens(d));
-  if(b)b.textContent=confFmtBRL(confSomaItens(d)+(Number(d.entrega)||0));
-}
-function confSet(id,campo,valor){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const d=confDados(row);
-  d[campo]=(campo==='entrega'||campo==='retido'||campo==='desconto')?(parseFloat(String(valor).replace(',','.'))||0):valor;
-  if(campo==='entrega'||campo==='desconto')confAtualizarTotais(id);
-}
-function confEscolherCliente(id,txt){
-  // só pelo número do WhatsApp (pelo nome poderia dar confusão)
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const d=confDados(row);
-  const c=confAcharCliente(txt);
-  d.cliTxt=c?(c.whats||txt):txt;d.cliId=c?c.id:'';
-  renderConferir();
-}
-function confCadastrar(id){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const s=row.state||{};
-  abrirFormCliente();
-  const n=document.getElementById('fc-nome'),w=document.getElementById('fc-whats');
-  if(n)n.value=capitalizarNome(s.cnome||row.cliente||'');if(w)w.value=s.ctel||'';
-}
-
-function renderConferir(){
-  atualizarBadgeConferir();
-  const box=document.getElementById('conf-lista');if(!box)return;
-  if(confCarregando&&!confLista.length){box.innerHTML='<div class="empty"><p>Carregando pedidos da Comanda…</p></div>';return;}
-  if(confErro){box.innerHTML=`<div class="empty"><div class="empty-icon">⚠️</div><p>Não consegui buscar os pedidos (${confEsc(confErro)}).</p></div>`;return;}
-  if(!confLista.length){box.innerHTML='<div class="empty"><div class="empty-icon">✅</div><p>Nada para conferir. Quando finalizar um pedido na Comanda, ele aparece aqui.</p></div>';return;}
-  const ocOpts=(document.getElementById('fp-ocasiao')||{}).innerHTML||'<option value="">Não informada</option>';
-  const probOpts=()=>'<option value="">\u2014 escolha \u2014</option>'+listaProblemas().map(t=>`<option value="${confEsc(t)}">${confEsc(t)}</option>`).join('')+'<option value="__outro">Outro (escrevo nos detalhes)</option>';
-  const solOpts='<option value="">\u2014 escolha \u2014</option>'+['Refiz o produto','Enviei o item que faltava','Reentreguei','Devolvi o valor','Devolvi parte do valor','Desconto na próxima compra','Brinde na próxima compra','Pedi desculpas, cliente aceitou','Nada foi feito ainda'].map(t=>`<option>${t}</option>`).join('')+'<option value="Outro">Outro (escrevo abaixo)</option>';
-  box.innerHTML=confLista.map(row=>{
-    const d=confDados(row),id=confEsc(row.id);
-    const f=(campo,rot,tipo,extra)=>`<div class="fs"><label>${rot}</label><input type="${tipo||'text'}" ${extra||''} value="${confEsc(d[campo])}" oninput="confSet('${id}','${campo}',this.value)"></div>`;
-    const sel=(campo,opts)=>opts.replace(`value="${confEsc(d[campo])}"`,`value="${confEsc(d[campo])}" selected`);
-    const cliAch=d.cliId?clientes.find(c=>c.id===d.cliId):null;
-    const jaLancado=cliAch&&(pedidosPorCliente[cliAch.id]||[]).some(p=>p.comandaId===String(row.id)||(p.comandaNum&&p.comandaNum===row.num));
-    const selo=cliAch?`<span style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">${jaLancado?'<span style="color:var(--danger);font-size:12px;font-weight:700">⚠️ já lançado neste cliente</span>':''}<button type="button" onclick="verDetalhe('${cliAch.id}')" title="Abrir o cliente para conferir o histórico" style="background:var(--verde-bg);color:var(--verde);border:1px solid var(--verde-claro);border-radius:20px;padding:.3rem .75rem;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif">✓ ${confEsc(cliAch.nome)} · abrir cliente ↗</button></span>`:'<span style="color:var(--danger);font-size:12px;font-weight:700">❓ cliente não encontrado pelo número</span>';
-    const ocOpts=(document.getElementById('fp-ocasiao')||{}).innerHTML||'<option value="">Não informada</option>';
-    const estInp="border:1px solid var(--borda);border-radius:8px;padding:.6rem .75rem;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:var(--creme)";
-    const dlId='conf-dlp-'+id;
-    const itensHtml=`<datalist id="${dlId}">${(cadastros.produto||[]).map(v=>`<option value="${confEsc(v)}">`).join('')}</datalist>`
-      +d.itens.map((it,i)=>`<div style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:center">
-        <input type="text" list="${dlId}" autocomplete="off" placeholder="Produto..." value="${confEsc(it.produto)}" oninput="confSetItem('${id}',${i},'produto',this.value)" style="flex:2;${estInp}">
-        <input type="number" placeholder="R$" min="0" step="0.01" value="${confEsc(it.valor)}" oninput="confSetItem('${id}',${i},'valor',this.value)" style="flex:1;${estInp}">
-        <button type="button" onclick="confDelItem('${id}',${i})" style="background:none;border:1px solid #f0a0a0;border-radius:8px;padding:.55rem .65rem;color:var(--danger);cursor:pointer;font-size:16px;flex-shrink:0">×</button></div>
-        ${it.cod?`<div style="font-size:11px;color:var(--verde);margin:.25rem 0 0 .15rem">✓ #${confEsc(it.cod)} · do catálogo</div>`:''}</div>`).join('');
-    return `<div class="resumo-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
-        <div><strong>Pedido #${confEsc(row.num||'—')}</strong> · entrega ${confEsc(exibeData(d.data)||'sem data')}</div>${selo}
-      </div>
-      <div class="fs"><label>WhatsApp do cliente (é por ele que o cliente é achado)</label><input type="tel" inputmode="numeric" value="${confEsc(confFmtTel(d.cliTxt||(row.state||{}).ctel||''))}" placeholder="(49) 9 9999-9999" oninput="this.value=confFmtTel(this.value)" onchange="confEscolherCliente('${id}',this.value)"></div>
-
-      <div class="section-title">Produto e valores</div>
-      ${itensHtml}
-      <div style="display:flex;gap:.5rem;margin-bottom:.75rem">
-        <button type="button" onclick="confAbrirCatalogo('${id}')" style="flex:2;background:var(--dourado-bg);color:#8a6a30;border:1px solid #e0c9a0;border-radius:8px;padding:.55rem;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">🌸 Buscar no catálogo</button>
-        <button type="button" onclick="confAddItem('${id}')" style="flex:1;background:var(--verde-bg);color:var(--verde);border:1px dashed var(--verde-claro);border-radius:8px;padding:.55rem;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">+ Manual</button>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--creme2);border-radius:8px;padding:.6rem .9rem;margin-bottom:.75rem">
-        <span style="font-size:13px;font-weight:500;color:var(--cinza)">Total produtos</span><span style="font-size:15px;font-weight:600;color:var(--verde)" id="conf-tp-${id}">${confFmtBRL(confSomaItens(d))}</span></div>
-      ${d.desconto>0?f('desconto','Desconto (R$) — vindo da Comanda','number','min="0" step="0.01"'):''}
-      ${f('entrega','Frete (R$)','number','min="0" step="0.01"')}
-      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--verde-bg);border:1px solid var(--verde-claro);border-radius:8px;padding:.6rem .8rem;margin:-.3rem 0 .75rem">
-        <span style="font-size:13px;font-weight:600;color:var(--verde)">Total com entrega</span><span style="font-size:17px;font-weight:700;color:var(--verde)" id="conf-tg-${id}">${confFmtBRL(confSomaItens(d)+(Number(d.entrega)||0))}</span></div>
-      <div class="frow">${f('dataConf','Confirmação','date')}${f('data','Entrega','date')}</div>
-      <div class="frow">
-        <div class="fs"><label>Status</label><select onchange="confSet('${id}','status',this.value);renderConferir()">${[['finalizado-ok','Finalizado — ok'],['finalizado-problema','Finalizado — com problema'],['cancelado','Cancelado']].map(o=>`<option value="${o[0]}" ${d.status===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
-        ${d.status==='cancelado'?f('retido','Valor retido (R$)','number','min="0" step="0.01"'):''}
-      </div>
-      ${d.status==='finalizado-problema'?`
-      <div class="fs"><label>Qual foi o problema?</label><select onchange="confSet('${id}','problTipo',this.value)">${sel('problTipo',probOpts())}</select></div>
-      ${f('problObs','Detalhes (opcional)')}
-      <div class="frow">
-        <div class="fs"><label>O que foi feito para resolver</label><select onchange="confSet('${id}','problSol',this.value)">${sel('problSol',solOpts)}</select></div>
-        <div class="fs"><label>Resolvido?</label><select onchange="confSet('${id}','problResolvido',this.value)">${sel('problResolvido','<option value="">— </option><option value="sim">✅ Sim, cliente satisfeita</option><option value="parcial">🟡 Em parte</option><option value="nao">❌ Ainda em aberto</option>')}</select></div>
-      </div>
-      ${f('problSolObs','Detalhes da solução (opcional)')}`:''}
-
-      <div class="section-title">Ocasião</div>
-      <div class="fs"><label>Ocasião</label><select onchange="confSet('${id}','ocasiao',this.value);renderConferir()">${sel('ocasiao',ocOpts)}</select></div>
-      ${ehOcasiaoNamoro(d.ocasiao)?`<div style="background:var(--rosa-bg);border:1px solid #e8c4be;border-radius:10px;padding:.85rem;margin-bottom:1rem"><div style="font-size:12px;font-weight:600;color:var(--rosa);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.4px">💗 Tempo de namoro</div>${f('namoroInicio','Começaram em','date')}</div>`:''}
-      ${ehOcasiaoAniversario(d.ocasiao)?`<div style="background:var(--rosa-bg);border:1px solid #e8c4be;border-radius:10px;padding:.85rem;margin-bottom:1rem"><div style="font-size:12px;font-weight:600;color:var(--rosa);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.4px">🎂 Aniversariante</div>${f('anivNome','Nome')}${f('anivData','Data de aniversário (opcional)','date')}</div>`:''}
-      ${f('remetente','Enviado por')}
-
-      <div class="section-title">Destinatário</div>
-      ${f('destNome','Nome de quem recebeu')}
-      ${f('destLogr','Logradouro')}
-      <div class="frow3">${f('destNum','Número')}${f('destComp','Complemento')}${f('destBairro','Bairro')}</div>
-      <div class="fs"><label>Observações</label><textarea oninput="confSet('${id}','obs',this.value)">${confEsc(d.obs)}</textarea></div>
-
-      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-        <button class="btn-save" onclick="confLancar('${id}')">🌿 Lançar no cliente</button>
-        ${d.cliId?'':`<button class="btn-cancel" onclick="confCadastrar('${id}')">+ Cadastrar cliente</button>`}
-        <button class="btn-del" onclick="confIgnorar('${id}')">Tirar da lista</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-async function confMarcar(row,valor){
-  const novo=Object.assign({},row.state,{lancadoClientes:valor});
-  const r=await fetch(CAT_URL+'/rest/v1/pedidos?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:Object.assign(confHdr(),{Prefer:'return=minimal'}),body:JSON.stringify({state:novo})});
-  return r.ok;
-}
-async function confLancar(id){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  const d=confDados(row);
-  if(!d.cliId){alert('Escolha o cliente (ou cadastre) antes de lançar.');return;}
-  const cli=clientes.find(c=>c.id===d.cliId);
-  try{
-    const antigos=await getPedidos(d.cliId);
-    if(antigos.some(p=>p.comandaId===String(row.id)||(p.comandaNum&&p.comandaNum===row.num))){
-      if(!confirm('O pedido #'+row.num+' parece já ter sido lançado para '+(cli?cli.nome:'este cliente')+'. Lançar de novo mesmo assim?'))return;
-    }
-    const agora=new Date().toISOString();
-    const itens=d.itens.filter(i=>(i.produto||'').trim()||Number(i.valor));
-    const dados={produto:itens.map(i=>i.produto).filter(Boolean).join(', ')||'Pedido',valor:Math.max(0,itens.reduce((t,i)=>t+(Number(i.valor)||0),0)-(Number(d.desconto)||0)),itens,
-      entrega:Number(d.entrega)||0,data:d.data||'',dataConfirmacao:d.dataConf||d.data||'',status:d.status,
-      valorRetido:d.status==='cancelado'?(Number(d.retido)||0):0,
-      problemaTipo:d.status==='finalizado-problema'?(d.problTipo==='__outro'?'Outro':(d.problTipo||'')):'',
-      problemaObs:d.status==='finalizado-problema'?(d.problObs||''):'',
-      problemaSolucao:d.status==='finalizado-problema'?(d.problSol||''):'',
-      problemaSolucaoObs:d.status==='finalizado-problema'?(d.problSolObs||''):'',
-      problemaResolvido:d.status==='finalizado-problema'?(d.problResolvido||''):'',
-      ocasiao:d.ocasiao||'',namoroInicio:ehOcasiaoNamoro(d.ocasiao)?(d.namoroInicio||''):'',
-      anivNome:ehOcasiaoAniversario(d.ocasiao)?capitalizarNome(d.anivNome||''):'',anivId:'',
-      anivData:ehOcasiaoAniversario(d.ocasiao)?(d.anivData||''):'',
-      remetente:capitalizarNome(d.remetente||''),destNome:capitalizarNome(d.destNome||''),destId:'',destTel:d.destTel||'',
-      destLogradouro:d.destLogr||'',destNumero:d.destNum||'',destComplemento:d.destComp||'',destBairro:d.destBairro||'',
-      destEnd:[d.destLogr,d.destNum,d.destComp].filter(Boolean).join(', '),obs:d.obs||'',foto:'',fotos:[],
-      comandaNum:row.num||'',comandaId:String(row.id),atualizado:agora,criado:agora};
-    await db.collection('clientes').doc(d.cliId).collection('pedidos').add(dados);
-    itens.forEach(it=>autoSalvarCadastro('produto',it.produto));
-    if(d.destBairro)autoSalvarCadastro('bairro',d.destBairro);
-    delete pedidosPorCliente[d.cliId];
-    const peds=await getPedidos(d.cliId);
-    const total=peds.filter(p=>p.status?.startsWith('finalizado')).length;
-    const datas_=peds.filter(p=>p.status?.startsWith('finalizado')&&p.data).map(p=>p.data).sort();
-    await db.collection('clientes').doc(d.cliId).update({totalPedidos:total,tag:calcularPerfil(total),ultimaCompra:datas_[datas_.length-1]||null});
-    const ok=await confMarcar(row,true);
-    confLista=confLista.filter(r=>r!==row);delete confEdits[row.id];renderConferir();
-    alert(ok?'✅ Pedido #'+row.num+' lançado no histórico de '+(cli?cli.nome:'cliente')+'.':'✅ Lançado, mas não consegui marcar na Comanda — ele pode voltar para a lista. Se voltar, não lance de novo.');
-  }catch(e){alert('❌ Não consegui lançar: '+e.message);}
-}
-async function confIgnorar(id){
-  const row=confLista.find(r=>String(r.id)===String(id));if(!row)return;
-  if(!confirm('Tirar o pedido #'+row.num+' da lista SEM lançar no cliente?'))return;
-  const ok=await confMarcar(row,'ignorado');
-  if(!ok){alert('Não consegui atualizar agora. Tente de novo.');return;}
-  confLista=confLista.filter(r=>r!==row);delete confEdits[row.id];renderConferir();
-}
 </script>
 </body>
 </html>
