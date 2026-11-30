@@ -114,6 +114,20 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
   margin-top:.6rem;padding:.75rem 0 1.25rem;border-top:1px solid var(--borda);
   box-shadow:0 -10px 14px -10px rgba(61,40,23,.16)
 }
+/* Densidade no notebook: campos e rótulos um pouco mais justos,
+   sem apertar a ponto de ficar difícil de clicar. */
+@media(min-width:1000px){
+  #modal-pedido .fs,#modal-cliente .fs{margin-bottom:.7rem}
+  #modal-pedido .fs label,#modal-cliente .fs label,
+  #modal-pedido .frow label,#modal-cliente .frow label,
+  #modal-pedido .frow3 label,#modal-cliente .frow3 label{margin-bottom:.2rem}
+  #modal-pedido .modal-body input:not([type=checkbox]),
+  #modal-pedido .modal-body select,
+  #modal-cliente .modal-body input:not([type=checkbox]),
+  #modal-cliente .modal-body select{padding-top:.48rem;padding-bottom:.48rem}
+  #modal-pedido .section-title,#modal-cliente .section-title{margin-bottom:.55rem}
+}
+
 /* Tela baixa: aperta o respiro entre os campos pra caber mais */
 @media(min-width:1000px) and (max-height:800px){
   #modal-pedido .modal,#modal-cliente .modal{max-height:96vh}
@@ -138,7 +152,15 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
 /* FICHA DO CLIENTE: no notebook, quem ela é de um lado e o
    histórico de pedidos do outro — o histórico é a parte que cresce. */
 @media(min-width:1100px){
-  #modal-detalhe .modal{width:94vw;max-width:1280px;max-height:94vh}
+  #modal-detalhe .modal{width:94vw;max-width:1280px;max-height:96vh}
+  /* o topo deixa de ser um cabeçalho centralizado alto e vira uma
+     linha: foto, nome e selo lado a lado. Sobra espaço pro conteúdo. */
+  #modal-detalhe .det-hero{display:flex;align-items:center;gap:.85rem;
+    text-align:left;padding:.35rem 0 .85rem;flex-wrap:wrap;
+    border-bottom:1px solid var(--borda);margin-bottom:.9rem}
+  #modal-detalhe .det-avatar{margin:0;width:48px;height:48px;font-size:17px;flex-shrink:0}
+  #modal-detalhe .det-tag{margin:0}
+  #modal-detalhe .det-hero > div:not(.det-avatar):not(.det-nome):not(.det-tag){margin-top:0}
   #modal-detalhe .modal-body{display:grid;grid-template-columns:1fr .8fr 1.1fr;column-gap:1.6rem;align-items:stretch}
   #modal-detalhe .modal-body > .det-hero{grid-column:1/-1}
   #modal-detalhe .det-col+.det-col{border-left:1px solid var(--borda);padding-left:1.6rem}
@@ -720,18 +742,22 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
       <div class="section-title">Produto e valores</div>
       <div id="fp-itens-container"></div>
       <datalist id="dl-adicionais"></datalist>
-      <div style="display:flex;gap:.5rem;margin-bottom:.75rem">
-        <button type="button" onclick="abrirModalCatalogo()" style="flex:2;background:var(--dourado-bg);color:#8a6a30;border:1px solid #e0c9a0;border-radius:8px;padding:.55rem;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">🌸 Buscar no catálogo</button>
-        <button type="button" onclick="addItemPedido()" style="flex:1;background:var(--verde-bg);color:var(--verde);border:1px dashed var(--verde-claro);border-radius:8px;padding:.55rem;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">+ Manual</button>
+      <div style="display:flex;gap:.45rem;margin-bottom:.6rem">
+        <button type="button" onclick="addItemPedido()" style="flex:1;background:var(--verde-bg);color:var(--verde);border:1px dashed var(--verde-claro);border-radius:8px;padding:.4rem;font-size:12.5px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">+ Outro produto</button>
+        <button type="button" onclick="abrirModalCatalogo()" title="Ver o catálogo inteiro com fotos" style="flex:0 0 auto;background:var(--dourado-bg);color:#8a6a30;border:1px solid #e0c9a0;border-radius:8px;padding:.4rem .7rem;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">🌸 Catálogo</button>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--creme2);border-radius:8px;padding:.6rem .9rem;margin-bottom:.75rem">
-        <span style="font-size:13px;font-weight:500;color:var(--cinza)">Total produtos</span>
-        <span style="font-size:15px;font-weight:600;color:var(--verde)" id="fp-total-label">R$ 0,00</span>
-      </div>
-      <div class="fs"><label>Frete (R$)</label><input type="number" id="fp-entrega" placeholder="0,00" min="0" step="0.01" oninput="calcTotalItens()"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--verde-bg);border:1px solid var(--verde-claro);border-radius:8px;padding:.6rem .8rem;margin:-.3rem 0 .75rem">
-        <span style="font-size:13px;font-weight:600;color:var(--verde)">Total com entrega</span>
-        <span style="font-size:17px;font-weight:700;color:var(--verde)" id="fp-total-geral">R$ 0,00</span>
+      <!-- Produtos, frete e total numa barra só — antes eram três blocos -->
+      <div style="background:var(--verde-bg);border:1px solid var(--verde-claro);border-radius:9px;padding:.5rem .7rem;margin-bottom:.7rem">
+        <div style="display:flex;align-items:center;gap:.5rem">
+          <span style="font-size:12px;color:var(--cinza);flex:1">Produtos <strong id="fp-total-label" style="color:var(--verde);font-size:13.5px">R$ 0,00</strong></span>
+          <label for="fp-entrega" style="font-size:12px;color:var(--cinza);margin:0">+ frete</label>
+          <input type="number" id="fp-entrega" placeholder="0,00" min="0" step="0.01" oninput="calcTotalItens()"
+            style="width:82px;border:1px solid var(--borda);border-radius:7px;padding:.32rem .45rem;font-size:13px;font-family:'Inter',sans-serif;background:var(--branco);outline:none">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--verde-claro);margin-top:.45rem;padding-top:.4rem">
+          <span style="font-size:13px;font-weight:600;color:var(--verde)">Total</span>
+          <span style="font-size:17px;font-weight:700;color:var(--verde)" id="fp-total-geral">R$ 0,00</span>
+        </div>
       </div>
       <div class="fs">
         <label>💳 Forma de pagamento</label>
@@ -1074,12 +1100,14 @@ let cadastros={produto:[],bairro:[],rua:[],ocasiao:[],problema:[]};
 let custosProdutos={};
 let vinculoDestino=null;
 
+const APP_VERSAO='v16';
 let appIniciado=false;
 function iniciarApp(){
   if(appIniciado)return;
   appIniciado=true;
   window.addEventListener('error',e=>{ console.error('erro na tela:',e.message); });
-  document.getElementById('data-hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+' · v14';
+  // Versão do app — trocada a cada arquivo novo, para você conferir no cabeçalho
+  document.getElementById('data-hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+' · '+APP_VERSAO;
   inicializarListeners();
   preencherSelectsDeOcasiao();
   // com o catálogo carregado, o custo passa a ser achado pelo código
@@ -3010,12 +3038,7 @@ function calcTotalItens(){
   // total com o frete, só para conferir na hora de cobrar
   const frete = parseFloat(document.getElementById('fp-entrega')?.value)||0;
   const geral = document.getElementById('fp-total-geral');
-  if(geral){
-    geral.textContent = 'R$ '+(total+frete).toFixed(2).replace('.',',');
-    const dono = geral.parentElement;
-    const span = dono.querySelector('span');
-    span.textContent = frete>0 ? `Total com entrega (frete R$ ${frete.toFixed(2).replace('.',',')})` : 'Total com entrega';
-  }
+  if(geral)geral.textContent = 'R$ '+(total+frete).toFixed(2).replace('.',',');
 }
 
 
