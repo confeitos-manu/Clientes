@@ -107,16 +107,40 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
    não sobram buracos quando um campo é mais alto que o vizinho.
    Os títulos de seção atravessam as duas colunas, então cada seção
    continua visualmente separada. No celular nada muda. */
+/* CADASTRO DE CLIENTE: duas colunas que fluem. */
 @media(min-width:1000px){
-  #modal-pedido .modal{max-width:1040px;max-height:93vh}
-  #modal-pedido .modal-body{column-count:2;column-gap:1.6rem}
-  #modal-pedido .modal-body > *{break-inside:avoid;-webkit-column-break-inside:avoid}
-  #modal-pedido .modal-body > .section-title,
-  #modal-pedido .modal-body > .form-actions{column-span:all}
-  #modal-pedido .modal-body > .section-title{margin-top:1.1rem}
-  #modal-pedido .modal-body > .section-title:first-child{margin-top:.25rem}
+  #modal-cliente .modal{max-width:1040px;max-height:93vh}
+  #modal-cliente .modal-body{column-count:2;column-gap:1.6rem}
+  #modal-cliente .modal-body > *{break-inside:avoid;-webkit-column-break-inside:avoid}
+  #modal-cliente .modal-body > .section-title,
+  #modal-cliente .modal-body > .form-actions{column-span:all}
+  #modal-cliente .modal-body > .section-title{margin-top:1.1rem}
+  #modal-cliente .modal-body > .section-title:first-child{margin-top:.25rem}
 }
-@media(min-width:1320px){#modal-pedido .modal{max-width:1140px}}
+@media(min-width:1320px){#modal-cliente .modal{max-width:1140px}}
+
+/* FICHA DO CLIENTE: no notebook, quem ela é de um lado e o
+   histórico de pedidos do outro — o histórico é a parte que cresce. */
+@media(min-width:1100px){
+  #modal-detalhe .modal{width:94vw;max-width:1280px;max-height:94vh}
+  #modal-detalhe .modal-body{display:grid;grid-template-columns:1fr .8fr 1.1fr;column-gap:1.6rem;align-items:stretch}
+  #modal-detalhe .modal-body > .det-hero{grid-column:1/-1}
+  #modal-detalhe .det-col+.det-col{border-left:1px solid var(--borda);padding-left:1.6rem}
+  #modal-detalhe .det-col > div:first-child{margin-top:0!important}
+}
+
+/* PEDIDO: três colunas, uma por etapa do preenchimento.
+   1) o que foi vendido e quanto  2) quando e para onde vai
+   3) por que (ocasião) e o resto. No celular os grupos só empilham,
+   na mesma ordem — que é a ordem em que a conversa acontece. */
+@media(min-width:1100px){
+  #modal-pedido .modal{width:96vw;max-width:1480px;max-height:94vh}
+  #modal-pedido .modal-body{display:grid;grid-template-columns:1.25fr 1fr 1fr;column-gap:1.75rem;align-items:stretch}
+  #modal-pedido .modal-body > .form-actions{grid-column:1/-1}
+  #modal-pedido .grupo-form > .section-title:first-child{margin-top:0}
+  /* uma linha divisória leve entre as colunas */
+  #modal-pedido .grupo-form + .grupo-form{border-left:1px solid var(--borda);padding-left:1.75rem;margin-left:-.5rem}
+}
 .modal-head{background:var(--verde);color:#fff;padding:1.1rem 1.25rem;border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;flex-shrink:0}
 .modal-head h2{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500}
 .btn-x{background:none;border:none;color:rgba(255,255,255,.7);font-size:24px;cursor:pointer;line-height:1;padding:0 2px}
@@ -337,6 +361,16 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
   }
 }
 .painel-titulo{display:none}
+
+/* SUGESTÕES DO CATÁLOGO enquanto se digita o produto */
+.item-sugestoes{position:absolute;z-index:30;left:0;right:0;top:calc(100% - .35rem);background:var(--branco);border:1px solid var(--borda);border-radius:10px;box-shadow:0 8px 24px rgba(61,40,23,.14);max-height:260px;overflow-y:auto}
+.sug-item{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;cursor:pointer;border-bottom:1px solid var(--creme)}
+.sug-item:last-child{border-bottom:none}
+.sug-item:hover,.sug-item.sel{background:var(--creme)}
+.sug-nome{flex:1;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sug-cod{font-size:10.5px;color:var(--muted);font-family:'Space Mono',monospace}
+.sug-preco{font-size:13px;color:var(--verde);font-weight:600;flex-shrink:0}
+.sug-vazio{padding:.55rem .7rem;font-size:12.5px;color:var(--muted)}
 
 /* ADICIONAIS — o que vai junto do produto, não separado */
 .btn-add-adicional{background:none;border:none;color:var(--azul);font-size:11.5px;font-family:'Inter',sans-serif;cursor:pointer;padding:.2rem .15rem;margin-top:.1rem}
@@ -660,6 +694,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
     <div class="modal-body">
       <input type="hidden" id="fp-cli-id">
       <input type="hidden" id="fp-ped-id">
+      <div class="grupo-form">
       <div class="section-title">Produto e valores</div>
       <div id="fp-itens-container"></div>
       <datalist id="dl-adicionais"></datalist>
@@ -682,6 +717,9 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         <button type="button" onclick="addPagamento()" style="width:100%;background:var(--azul-bg);color:var(--azul);border:1px dashed #c5d8f0;border-radius:8px;padding:.5rem;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">+ Outra forma</button>
         <div id="fp-pag-dica" style="font-size:11.5px;color:var(--muted);margin-top:.4rem;line-height:1.5"></div>
       </div>
+      </div>
+      <div class="grupo-form">
+      <div class="section-title">Entrega</div>
       <div class="frow">
         <div class="fs"><label>Confirmação</label><input type="date" id="fp-data-conf" onchange="syncDataEntrega()"></div>
         <div class="fs"><label>Entrega</label><input type="date" id="fp-data" onchange="marcarEntregaManual();namoroDoInicio()"></div>
@@ -738,6 +776,21 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
           </div>
         </div>
       </div>
+      <div class="section-title">Destinatário</div>
+      <div class="fs">
+        <label>Nome de quem recebeu</label>
+        <input type="text" id="fp-dest-nome" autocapitalize="words" placeholder="Ex: Ana Lima" oninput="buscarDestinatario(this.value)" onblur="this.value=capitalizarNome(this.value)" autocomplete="off">
+        <input type="hidden" id="fp-dest-id">
+        <div id="fp-dest-resultado" style="margin-top:.35rem"></div>
+      </div>
+      <div class="fs"><label>Logradouro</label><input type="text" id="fp-dest-logradouro" autocapitalize="words" list="lista-ruas" autocomplete="off" placeholder="Rua..." onblur="this.value=capitalizarNome(this.value)"></div>
+      <div class="frow3">
+        <div class="fs"><label>Número</label><input type="text" id="fp-dest-numero" placeholder="123"></div>
+        <div class="fs"><label>Complemento</label><input type="text" id="fp-dest-complemento" autocapitalize="words" placeholder="Apto"></div>
+        <div class="fs"><label>Bairro</label><input type="text" id="fp-dest-bairro" autocapitalize="words" list="lista-bairros" autocomplete="off" placeholder="Centro" onblur="this.value=capitalizarNome(this.value)"></div>
+      </div>
+      </div>
+      <div class="grupo-form">
       <div class="section-title">Ocasião</div>
       <div class="fs"><label>Ocasião</label>
         <select id="fp-ocasiao" onchange="toggleAniversario(this.value)">
@@ -759,7 +812,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         <div style="font-size:12px;font-weight:600;color:var(--rosa);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.4px">💗 Tempo de namoro</div>
         <div class="frow" style="margin-bottom:.5rem">
           <div class="fs" style="margin-bottom:0"><label>Faz quanto tempo</label>
-            <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:.5rem">
+            <div style="display:grid;grid-template-columns:74px 1fr;gap:.5rem">
               <input type="number" id="fp-namoro-qtd" min="1" step="1" placeholder="3" oninput="namoroDoTempo()">
               <select id="fp-namoro-un" onchange="namoroDoTempo()">
                 <option value="meses">meses</option>
@@ -796,19 +849,6 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         <input type="hidden" id="fp-aniv-data">
       </div>
       <div class="fs"><label>Enviado por</label><input type="text" id="fp-remetente" autocapitalize="words" placeholder="Ex: João e Maria (se mais de um)" onblur="this.value=capitalizarNome(this.value)"></div>
-      <div class="section-title">Destinatário</div>
-      <div class="fs">
-        <label>Nome de quem recebeu</label>
-        <input type="text" id="fp-dest-nome" autocapitalize="words" placeholder="Ex: Ana Lima" oninput="buscarDestinatario(this.value)" onblur="this.value=capitalizarNome(this.value)" autocomplete="off">
-        <input type="hidden" id="fp-dest-id">
-        <div id="fp-dest-resultado" style="margin-top:.35rem"></div>
-      </div>
-      <div class="fs"><label>Logradouro</label><input type="text" id="fp-dest-logradouro" autocapitalize="words" list="lista-ruas" autocomplete="off" placeholder="Rua..." onblur="this.value=capitalizarNome(this.value)"></div>
-      <div class="frow3">
-        <div class="fs"><label>Número</label><input type="text" id="fp-dest-numero" placeholder="123"></div>
-        <div class="fs"><label>Complemento</label><input type="text" id="fp-dest-complemento" autocapitalize="words" placeholder="Apto"></div>
-        <div class="fs"><label>Bairro</label><input type="text" id="fp-dest-bairro" autocapitalize="words" list="lista-bairros" autocomplete="off" placeholder="Centro" onblur="this.value=capitalizarNome(this.value)"></div>
-      </div>
       <div class="fs"><label>Observações</label><textarea id="fp-obs" autocapitalize="sentences" placeholder="Detalhes especiais, recados..."></textarea></div>
       <div class="fs">
         <label>Fotos do pedido (até 4)</label>
@@ -816,6 +856,7 @@ body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--texto);m
         <div id="fp-foto-preview" style="margin-bottom:.5rem"></div>
         <input type="file" id="fp-foto-input" accept="image/*" multiple style="display:none" onchange="processarFotoPedido(this)">
         <button type="button" id="fp-foto-btn" onclick="document.getElementById('fp-foto-input').click()" style="width:100%;background:var(--creme2);color:var(--cinza);border:1px dashed var(--borda);border-radius:8px;padding:.6rem;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif">📷 Escolher foto</button>
+      </div>
       </div>
       <div class="form-actions">
         <button class="btn-cancel" onclick="fecharModalPedido()">Cancelar</button>
@@ -2091,7 +2132,10 @@ function renderDetalhe(c,peds,vinculos){
     <div class="det-tag"><span class="tag ${tagClass(perfilAuto)}">${tagLabel(perfilAuto)}</span></div>
     ${anivDias!==null?`<div style="background:var(--dourado-bg);border-radius:8px;padding:.4rem .75rem;font-size:12px;color:#8a6a30;margin-top:.4rem;display:inline-block">🎂 Aniversário ${anivDias===0?'hoje!':anivDias===1?'amanhã':'em '+anivDias+' dias'}</div>`:''}
     ${inativo&&inativo>90?`<div style="background:#f5f5f5;border-radius:8px;padding:.4rem .75rem;font-size:12px;color:var(--cinza);margin-top:.4rem;display:inline-block">💤 Inativo há ${inativo} dias</div>`:''}
-  </div>
+  </div>`;
+
+  // No notebook: tudo sobre a cliente à esquerda, histórico de pedidos à direita
+  html+=`<div class="det-col det-col-dados">
   <div class="det-pontos">
     <div class="pts-num">⭐ ${pts} pontos</div>
     <div class="pts-label">${ptsMeta-(pts%ptsMeta)} pontos para a próxima recompensa</div>
@@ -2133,6 +2177,8 @@ function renderDetalhe(c,peds,vinculos){
     vincPorPessoa[k].lacos.push(v);
   });
   const pessoasVinculadas = Object.values(vincPorPessoa);
+  html += `</div>`;   // fecha a coluna dos dados
+  html += `<div class="det-col det-col-relacoes">`;
   html += `<div style="margin-top:1.25rem"><div class="section-title">🔗 Vínculos (${pessoasVinculadas.length})</div>`;
   html += pessoasVinculadas.length ? pessoasVinculadas.map(pv => `
     <div class="vinculo-card">
@@ -2169,6 +2215,8 @@ function renderDetalhe(c,peds,vinculos){
   }
 
   // PEDIDOS
+  html+=`</div>`;   // fecha a coluna das relações
+  html+=`<div class="det-col det-col-pedidos">`;
   html+=`<div style="margin-top:1.25rem"><div class="section-title">Pedidos (${nReais})</div><button class="btn-add-pedido" onclick="abrirFormPedido('${c.id}')">+ Adicionar pedido</button>`;
   if(peds.length){
     html+=peds.map(p=>{
@@ -2212,6 +2260,7 @@ ${(p.itens?.length>1||(p.itens||[]).some(it=>it.adicionais?.length))?`<div style
     }).join('');
   }else{html+=`<p style="font-size:13px;color:var(--muted);padding:1rem;text-align:center">Nenhum pedido ainda.</p>`;}
   html+='</div>';
+  html+='</div>';   // fecha a coluna dos pedidos
   document.getElementById('detalhe-body').innerHTML=html;
 }
 
@@ -2730,14 +2779,93 @@ function textoAdicionais(ads){
   return ads.map(a=>a.nome+(a.valor>0?' '+fmt(a.valor):'')).join(' \u00b7 ');
 }
 
+/* ============================================================
+   SUGESTÃO DO CATÁLOGO AO DIGITAR
+   Em vez de abrir a busca no botão, o campo do produto mostra
+   o que combina com o que você está escrevendo — e ao escolher
+   já traz preço e código. O botão continua aí para quando
+   você quiser ver o catálogo inteiro com as fotos.
+   ============================================================ */
+let _sugLinha=null, _sugSel=-1, _sugLista=[];
+// escapa o que vai pro HTML da sugestão (nomes com aspas e & existem)
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function fecharSugestoes(){
+  document.querySelectorAll('.item-sugestoes').forEach(c=>{c.hidden=true;c.innerHTML='';});
+  _sugLinha=null; _sugSel=-1;
+}
+function sugerirProduto(input){
+  const row=input.closest('.pedido-item-row');
+  const cx=row.querySelector('.item-sugestoes');
+  const termo=semAcento(input.value.trim());
+  _sugLinha=row; _sugSel=-1;
+
+  // do catálogo: casa por nome, código ou qualquer campo indexado
+  let doCat=(catalogo||[]).filter(p=>!termo||(p.busca||'').includes(termo));
+  // sem nada digitado mostra os primeiros; com termo, prioriza quem começa com ele
+  if(termo)doCat.sort((a,b)=>{
+    const ca=semAcento(a.nome).startsWith(termo)?0:1, cb=semAcento(b.nome).startsWith(termo)?0:1;
+    return ca-cb || a.nome.localeCompare(b.nome);
+  });
+  doCat=doCat.slice(0,8);
+
+  // nomes que você já usou e não estão no catálogo
+  const jaNoCat=new Set(doCat.map(p=>semAcento(p.nome)));
+  const usados=(cadastros.produto||[])
+    .filter(n=>{const x=semAcento(n);return (!termo||x.includes(termo))&&!jaNoCat.has(x);})
+    .slice(0,4);
+
+  if(!doCat.length&&!usados.length){
+    cx.innerHTML=termo?'<div class="sug-vazio">Nada no cat\u00e1logo com esse nome \u2014 pode digitar livre.</div>':'';
+    cx.hidden=!termo;
+    return;
+  }
+  // guardadas por índice: nome com aspas não quebra o onclick
+  _sugLista=[...doCat.map(p=>({nome:p.nome,preco:p.preco||0,cod:p.cod||''})),
+             ...usados.map(n=>({nome:n,preco:0,cod:''}))];
+  cx.innerHTML=_sugLista.map((p,i)=>`<div class="sug-item" data-i="${i}" onmousedown="event.preventDefault()" onclick="escolherSugestao(this)">
+      <span class="sug-nome">${esc(p.nome)}${p.cod?` <span class="sug-cod">#${p.cod}</span>`:(i>=doCat.length?' <span class="sug-cod">j\u00e1 usado</span>':'')}</span>
+      ${p.preco>0?`<span class="sug-preco">${fmt(p.preco)}</span>`:''}
+    </div>`).join('');
+  cx.hidden=false;
+}
+function escolherSugestao(el){
+  const p=_sugLista[Number(el.dataset.i)]; if(!p)return;
+  const {nome,preco,cod}=p;
+  const row=el.closest('.pedido-item-row');
+  row.querySelector('.item-produto').value=nome;
+  if(preco>0)row.querySelector('.item-valor').value=preco;
+  aplicarCodLinha(row,cod);
+  fecharSugestoes();
+  calcTotalItens();
+  // já deixa o cursor no valor, que é o próximo passo
+  if(!(preco>0))row.querySelector('.item-valor').focus();
+}
+// setas para andar na lista, Enter para escolher, Esc para fechar
+function teclaSugestao(ev,input){
+  const row=input.closest('.pedido-item-row');
+  const cx=row.querySelector('.item-sugestoes');
+  if(cx.hidden)return;
+  const itens=[...cx.querySelectorAll('.sug-item')];
+  if(!itens.length)return;
+  if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+    ev.preventDefault();
+    _sugSel=(_sugSel+(ev.key==='ArrowDown'?1:-1)+itens.length)%itens.length;
+    itens.forEach((it,i)=>it.classList.toggle('sel',i===_sugSel));
+    itens[_sugSel].scrollIntoView({block:'nearest'});
+  } else if(ev.key==='Enter'&&_sugSel>=0){
+    ev.preventDefault(); itens[_sugSel].click();
+  } else if(ev.key==='Escape'){ fecharSugestoes(); }
+}
+
 function itemRowHTML(item,i){
   const dlId='dl-item-'+i+'-'+Date.now();
   const opts=cadastros.produto.map(v=>`<option value="${v}">`).join('');
   const _cod=item.cod||'';
-  return`<div class="pedido-item-row" style="margin-bottom:.5rem">
+  return`<div class="pedido-item-row" style="margin-bottom:.5rem;position:relative">
     <div style="display:flex;gap:.5rem;align-items:center">
-    <input type="text" class="item-produto" list="${dlId}" autocomplete="off" placeholder="Produto..." value="${item.produto||''}" oninput="itemProdutoEditado(this)" style="flex:2;border:1px solid var(--borda);border-radius:8px;padding:.6rem .75rem;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:var(--creme)">
-    <datalist id="${dlId}">${opts}</datalist>
+    <input type="text" class="item-produto" autocomplete="off" placeholder="Digite o produto..." value="${item.produto||''}" oninput="itemProdutoEditado(this)" onfocus="sugerirProduto(this)" onkeydown="teclaSugestao(event,this)" onblur="setTimeout(()=>fecharSugestoes(),180)" style="flex:2;border:1px solid var(--borda);border-radius:8px;padding:.6rem .75rem;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:var(--creme)">
+    <div class="item-sugestoes" hidden></div>
     <input type="number" class="item-valor" placeholder="R$" value="${item.valor||''}" oninput="calcTotalItens()" min="0" step="0.01" style="flex:1;border:1px solid var(--borda);border-radius:8px;padding:.6rem .75rem;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:var(--creme)">
     <button type="button" onclick="removeItemPedido(this)" style="background:none;border:1px solid #f0a0a0;border-radius:8px;padding:.55rem .65rem;color:var(--danger);cursor:pointer;font-size:16px;flex-shrink:0">×</button>
     </div>
@@ -2760,6 +2888,7 @@ function aplicarCodLinha(row,cod){
 function itemProdutoEditado(input){
   const row=input.closest('.pedido-item-row');
   if(row&&row.querySelector('.item-cod')?.value)aplicarCodLinha(row,'');
+  sugerirProduto(input);
   calcTotalItens();
 }
 
